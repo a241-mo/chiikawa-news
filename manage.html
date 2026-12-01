@@ -134,7 +134,8 @@
         background: var(--sky-pale); display: flex; align-items: center; justify-content: center;
         font-size: 1.7rem; overflow: hidden;
       }
-      .thumb img { width: 100%; height: 100%; object-fit: cover; }
+      .thumb { position: relative; }
+      .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--sky-pale); }
       .card h3 { margin: 0; font-size: 1.02rem; line-height: 1.4; }
       .card h3 a { color: var(--ink); text-decoration: none; }
       .card h3 a:hover { text-decoration: underline; }
@@ -325,7 +326,7 @@
       </section>
 
       <div class="data-tools">
-        <p>このページは GitHub リポジトリ「chiikawa-news」の manage.html として置く統合版だよ。初期データは本体アプリ（グッズ19件＋チケット6件＝25件）と完全一致。ここで直した内容はJSONで書き出して持ち運べるよ。</p>
+        <p>このページは GitHub リポジトリ「chiikawa-news」の manage.html として置く統合版だよ。初期データは本体アプリ（グッズ19件＋チケット6件＝25件）と完全一致。写真は公式ページの画像URLを最初から入れてあるよ（開いたらそのまま写真が出る。編集画面の「写真のURL」から変えられるよ）。ここで直した内容はJSONで書き出して持ち運べるよ。</p>
         <div class="row">
           <button class="mini-btn" id="exportBtn">JSONを書き出す</button>
           <button class="mini-btn" id="importBtn">JSONを読み込む</button>
@@ -478,6 +479,7 @@
         return [
           /* ---------- グッズ（本体 id 1） ---------- */
           seed("goods", "ちいかわ ふたつきマグカップ（セブンイレブンコラボ）", {
+            image: "https://www.sej.co.jp/library/contents/cmp/ck2612/matome/img/img_items_gift.jpg",
             category: "予約", status: "要チェック", price: 3300, icon: "☕",
             place: "セブンイレブン店頭のみ",
             start: "2026-12-03T10:01", deadline: "2026-12-18",
@@ -488,6 +490,7 @@
           }),
           /* ---------- グッズ（本体 id 3） ---------- */
           seed("goods", "クリスマスマーケット グッズ（受注販売）", {
+            image: "https://chiikawa.jp/wp-content/uploads/2026/10/HXiKIDjbMAAeS-h-819x1024.jpg",
             category: "受注", status: "検討中", icon: "🎄",
             place: "第1弾：アソビューモール／第2弾：ちいかわぽけっとグッズストア",
             start: "2026-12-04T12:00", deadline: "2026-12-25T23:59",
@@ -496,6 +499,7 @@
           }),
           /* ---------- グッズ（本体 id 4） ---------- */
           seed("goods", "ちいかわ カフェカップポーチ（セブンイレブンコラボ）", {
+            image: "https://www.sej.co.jp/library/contents/cmp/ck2612/collabo/img/img_item24_ck2612.png",
             category: "新規", status: "見送り", price: 2640, icon: "👝",
             place: "セブンイレブン", releaseText: "2026年12月18日〜発売",
             url: "https://www.sej.co.jp/cmp/ck2612/",
@@ -503,6 +507,7 @@
           }),
           /* ---------- グッズ（本体 id 5） ---------- */
           seed("goods", "ちいかわ ステンレスタンブラー（セブンイレブンコラボ）", {
+            image: "https://www.sej.co.jp/library/contents/cmp/ck2612/collabo/img/img_item22_ck2612.png",
             category: "新規", status: "見送り", price: 2420, icon: "🥤",
             place: "セブンイレブン", releaseText: "2026年12月3日〜発売",
             url: "https://www.sej.co.jp/cmp/ck2612/",
@@ -511,6 +516,7 @@
           }),
           /* ---------- グッズ（本体 id 6） ---------- */
           seed("goods", "ちいかわ 中華まん風収納ケース付きオリジナルエコバッグ（セブンイレブンコラボ）", {
+            image: "https://www.sej.co.jp/library/contents/cmp/ck2612/collabo/img/img_item25_ck2612.png",
             category: "新規", status: "検討中", price: 1540, icon: "🛍️",
             place: "セブンイレブン", releaseText: "2026年12月18日〜発売",
             url: "https://www.sej.co.jp/cmp/ck2612/",
@@ -518,6 +524,7 @@
           }),
           /* ---------- グッズ（本体 id 7） ---------- */
           seed("goods", "ちいかわ 中華まん袋風ポーチ（セブンイレブンコラボ）", {
+            image: "https://www.sej.co.jp/library/contents/cmp/ck2612/collabo/img/img_item23_ck2612.png",
             category: "新規", status: "検討中", price: 1650, icon: "👛",
             place: "セブンイレブン", releaseText: "2026年12月3日〜発売",
             url: "https://www.sej.co.jp/cmp/ck2612/",
@@ -525,6 +532,7 @@
           }),
           /* ---------- グッズ（本体 id 8） ---------- */
           seed("goods", "エニマイくじ（セブンイレブンコラボ）", {
+            image: "https://www.sej.co.jp/library/contents/cmp/ck2612/collabo/img/img_item21_ck2612.png",
             category: "新規", status: "検討中", price: 950, icon: "🎁",
             place: "セブンイレブン", releaseText: "2026年12月12日〜",
             url: "https://www.sej.co.jp/cmp/ck2612/",
@@ -533,6 +541,7 @@
           }),
           /* ---------- グッズ（本体 id 9） ---------- */
           seed("goods", "Talking ちいかわ Fluffy Time 追加生産・再追加予約", {
+            image: "https://cdn-ak.f.st-hatena.com/images/fotolife/s/satobanana/20261107/20261107181348.jpg",
             category: "再販", status: "見送り", icon: "🧣",
             place: "トーキング（Talking）", start: "2026-11-13T18:00",
             releaseText: "アイテムごとに2026年12月下旬〜2027年1月下旬、入荷次第発送",
@@ -542,6 +551,7 @@
           }),
           /* ---------- グッズ（本体 id 10） ---------- */
           seed("goods", "ちいかわクリニック第2弾 GPSBOX ナースになっちゃった…！お助けフィギュアコレクションVol.1", {
+            image: "https://nijimen.kusuguru.co.jp/wp-content/uploads/2026/11/80ad6865e914482b97ad214b7b4d11d2.jpg",
             category: "新規", status: "検討中", price: 1650, icon: "💊",
             place: "ちいかわらんど／ちいかわマーケット／クリニック特設会場",
             start: "2026-12-11T11:00", releaseText: "2026年12月11日発売",
@@ -551,6 +561,7 @@
           }),
           /* ---------- グッズ（本体 id 11） ---------- */
           seed("goods", "ちいかわクリニック第2弾 歯なみんなのマスコット", {
+            image: "https://nijimen.kusuguru.co.jp/wp-content/uploads/2026/11/6ce139fb41bc482591eaa49edf7db050.jpg",
             category: "新規", status: "検討中", price: 1540, icon: "🦷",
             place: "ちいかわらんど／ちいかわマーケット／クリニック特設会場",
             start: "2026-12-11T11:00",
@@ -561,6 +572,7 @@
           }),
           /* ---------- グッズ（本体 id 12） ---------- */
           seed("goods", "ちいかわクリニック オンラインくじ ないぞういろいろマスコット", {
+            image: "https://nijimen.kusuguru.co.jp/wp-content/uploads/2026/11/5765fd2d95304335960224ccfc73dc0a.jpg",
             category: "新規", status: "検討中", price: 990, icon: "🩺",
             place: "ちいかわマーケット「ちいかわくじ」（オンラインのみ）",
             start: "2026-12-11T11:00",
@@ -571,6 +583,7 @@
           }),
           /* ---------- グッズ（本体 id 13） ---------- */
           seed("goods", "ちいかわ ウエハース エールカードコレクション（バンダイ）", {
+            image: "https://www.bandai.co.jp/candy/published/bnc_files/product/hI2/000000498530YrKKUzoR7s0v4EjFgIYfzi7XwNXMzsy5JhI2.jpg",
             category: "新規", status: "要チェック", price: 176, icon: "🍬",
             place: "コンビニ・スーパー・ドン・キホーテ・ホビーショップ等の菓子売場",
             releaseText: "2026年12月発売（具体的な日付は未確認）",
@@ -579,6 +592,7 @@
           }),
           /* ---------- グッズ（本体 id 14） ---------- */
           seed("goods", "ちいかわ焼き 新マスコット（モモンガ／くりまんじゅう／ラッコ）", {
+            image: "https://www.chiikawa-yaki.com/Assets/image/goods28.jpg",
             category: "新規", status: "検討中", price: 1650, icon: "🧸",
             place: "ちいかわ焼き 3店舗（幕張新都心・横浜ワールドポーターズ・名古屋PARCO）",
             start: "2026-11-27", releaseText: "2026年11月27日〜発売",
@@ -588,6 +602,7 @@
           }),
           /* ---------- グッズ（本体 id 15） ---------- */
           seed("goods", "ちいかわ焼き 冬季限定 くりまんじゅう「甘酒ミルククリーム」", {
+            image: "https://www.chiikawa-yaki.com/Assets/image/yaki19.jpg",
             category: "新規", status: "検討中", price: 350, icon: "🥛",
             place: "ちいかわ焼き（横浜ワールドポーターズ／名古屋PARCO／イオンモール幕張新都心）",
             releaseText: "横浜・名古屋：12/7〜13、12/28〜2027/1/3／幕張：12/7〜2027/1/11",
@@ -595,6 +610,7 @@
           }),
           /* ---------- グッズ（本体 id 16） ---------- */
           seed("goods", "ちいかわ まんまる焼き（シール付き）", {
+            image: "https://www.bandai.co.jp/candy/published/bnc_files/product/4j9/000000497058gJLZkd71rLZETOpKinph8SW4EKtkwmUDJ4j9.jpg",
             category: "新規", status: "要チェック", icon: "🍫",
             place: "セブン-イレブン限定", releaseText: "2026-12-01〜",
             char: "シール全9種",
@@ -602,6 +618,7 @@
           }),
           /* ---------- グッズ（本体 id 17） ---------- */
           seed("goods", "セブン-イレブン コラボフード5種（12/1〜）", {
+            image: "https://www.sej.co.jp/var/rev0/0013/8214/261014_omelet-rice_RGB.png",
             category: "新規", status: "要チェック", icon: "🍱",
             place: "セブン-イレブン", releaseText: "2026-12-01〜",
             char: "三ツ星のオムライス／克服しちゃった！ブロッコリーの森サラダ／きのこクリームスープ／モモンガの包まれオムレット／あくむのぐるぐるスムージー ベリーミックス",
@@ -609,6 +626,7 @@
           }),
           /* ---------- グッズ（本体 id 18） ---------- */
           seed("goods", "カードダス アニメちいかわ", {
+            image: "https://bandai-a.akamaihd.net/bc/img/model/xl/1000256633_1.jpg",
             category: "新規", status: "要チェック", price: 220, icon: "🃏",
             place: "カードダス自販機ほか",
             releaseText: "2026-12-04発売（自販機版は12月上旬・1回¥200）",
@@ -617,12 +635,14 @@
           }),
           /* ---------- グッズ（本体 id 19） ---------- */
           seed("goods", "ちいかわ 捕まっちゃった！ハチワレのトルティーヤ巻き巻き", {
+            image: "https://www.sej.co.jp/var/rev0/0013/8218/261020_tortilla_RGB.png",
             category: "新規", status: "要チェック", icon: "🌯",
             place: "セブン-イレブン（沖縄除く）", releaseText: "2026-11-30〜",
             note: "確認済み（2026-12-01）：税込321.84円（税別298円）。チリコンカンとマッシュポテト、野菜のラップロール。"
           }),
           /* ---------- グッズ（本体 id 20） ---------- */
           seed("goods", "ちいかわ 草むしり検定合格おめでとう！背徳ラーメン", {
+            image: "https://www.sej.co.jp/var/rev0/0013/8215/261015_haitoku-ramen_sticer_RGB.png",
             category: "新規", status: "要チェック", icon: "🍜",
             place: "セブン-イレブン", releaseText: "2026-12-02〜",
             char: "シール全3種",
@@ -632,6 +652,7 @@
           /* ---------- チケット・入店予約 ---------- */
           /* ---------- チケット（本体 id 1） ---------- */
           seed("ticket", "ちいかわ焼き 入店事前予約（幕張・名古屋）", {
+            image: "https://www.chiikawa-yaki.com/Assets/image/main_model.jpg",
             category: "入場予約", status: "検討中", icon: "🎟️",
             place: "イオンモール幕張新都心店／名古屋PARCO店",
             releaseText: "幕張：11/27〜12/25の全日／名古屋：11/27〜12/6の全日＋以降は土日祝日",
@@ -640,12 +661,14 @@
           }),
           /* ---------- チケット（本体 id 2） ---------- */
           seed("ticket", "ちいかわらんど クリニック第2弾の入店方法", {
+            image: "https://chiikawa-info.jp/p26/chiikawaclinic/img/intr_2.jpg?a2",
             category: "その他", status: "検討中", icon: "🏥",
             place: "ちいかわらんど各店", releaseText: "第2弾は12月11日〜",
             note: "入店方法はまだ未発表。後日ちいかわらんど公式Xで発表予定。らんどは普段は予約不要で、新商品発売日など混雑日だけ入店予約が発生する。"
           }),
           /* ---------- チケット（本体 id 3） ---------- */
           seed("ticket", "ちいかわクリニック第1弾 催事8会場 入店予約（先着）", {
+            image: "https://chiikawa-info.jp/p26/chiikawaclinic/img/tenpo_list_01_2.jpg",
             category: "入場予約", status: "検討中", price: 0, icon: "🏥",
             place: "催事8会場（第2弾の7会場＋キデイランド大阪梅田店POP UP）",
             releaseText: "入店対象：12月1日〜10日（大阪梅田会場は12月9日まで）",
@@ -654,6 +677,7 @@
           }),
           /* ---------- チケット（本体 id 4） ---------- */
           seed("ticket", "ちいかわクリニック第2弾 催事7会場 入店予約（LINE抽選）", {
+            image: "https://chiikawa-info.jp/p26/chiikawaclinic/img/main_2.jpg?a2",
             category: "抽選", status: "検討中", price: 0, icon: "🏥",
             place: "東京駅一番街／銀座／名古屋PARCO／札幌アピア／仙台PARCO／広島パルコ／アミュプラザくまもと",
             start: "2026-12-01T11:00", deadline: "2026-12-03T23:59",
@@ -663,6 +687,7 @@
           }),
           /* ---------- チケット（本体 id 5） ---------- */
           seed("ticket", "ちいかわベビーカステラ 京都錦店 入店予約（LINE抽選）", {
+            image: "https://prcdn.freetls.fastly.net/release_image/35374/186/35374-186-1385e80c311be84dc6232e58f6a9bb2b-1000x583.jpg?width=1950&height=1350&quality=85%2C75&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
             category: "抽選", status: "検討中", icon: "🧇",
             place: "ちいかわベビーカステラ 京都錦店（錦市場）",
             start: "2026-12-02T18:00", deadline: "2026-12-05T18:00",
@@ -672,6 +697,7 @@
           }),
           /* ---------- チケット（本体 id 6） ---------- */
           seed("ticket", "ちいかわレストラン OKINAWA 予約整理券（ローチケ）", {
+            image: "https://puniees.com/wp-content/uploads/2026/06/chiikawa-restaurant-okinawa-parco-city-summer-menu-2026-04.jpg",
             category: "先着販売", status: "見送り", icon: "🍽️",
             place: "浦添PARCO CITY 1階（沖縄）",
             start: "2026-11-22T12:00", deadline: "2026-12-09T22:00",
@@ -851,7 +877,7 @@
         }
 
         var thumb = it.image
-          ? '<span class="thumb"><img src="' + esc(it.image) + '" alt="" loading="lazy" /></span>'
+          ? '<span class="thumb"><span aria-hidden="true">' + esc(it.icon || "🧸") + '</span><img src="' + esc(it.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></span>'
           : '<span class="thumb" aria-hidden="true">' + esc(it.icon || "🧸") + "</span>";
         var nameHTML = it.url
           ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.name) + "</a>"
@@ -947,7 +973,7 @@
           tags.push(statusLabel(it.kind, it.status).label);
           if (!it.confirmed) tags.push("未確認");
           var thumb = it.image
-            ? '<span class="thumb"><img src="' + esc(it.image) + '" alt="" loading="lazy" /></span>'
+            ? '<span class="thumb"><span aria-hidden="true">' + esc(it.icon || "🧸") + '</span><img src="' + esc(it.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></span>'
             : '<span class="thumb" aria-hidden="true">' + esc(it.icon || "🧸") + "</span>";
           return '<button type="button" class="day-item" data-act="edit" data-id="' + it.id + '">' +
             thumb + '<span><span class="name">' + esc(it.name) + '</span><br /><span class="tags">' +
