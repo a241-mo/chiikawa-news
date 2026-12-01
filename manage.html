@@ -122,6 +122,18 @@
         border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: .85rem;
       }
       .chip[aria-pressed="true"] { background: var(--yellow-pale); border-color: var(--yellow); }
+      .conf-filter { display: flex; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--card); }
+      .conf-seg { border: none; background: transparent; color: var(--ink-soft); padding: 4px 10px; font-weight: 800; font-size: .85rem; white-space: nowrap; }
+      .conf-seg + .conf-seg { border-left: 2px solid var(--line); }
+      .conf-seg .cnt { font-size: .78rem; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; margin-left: 3px; }
+      .conf-seg[aria-pressed="true"] { background: var(--sky); color: #fff; }
+      .conf-seg[aria-pressed="true"] .cnt { background: rgba(255, 255, 255, .28); border-color: transparent; }
+      .conf-seg.warn[aria-pressed="true"] { background: var(--yellow); color: #5c4300; }
+      .conf-seg.ok[aria-pressed="true"] { background: var(--green); color: #fff; }
+      @media (prefers-color-scheme: dark) {
+        .conf-seg[aria-pressed="true"], .conf-seg.ok[aria-pressed="true"] { color: #0b2436; }
+        .conf-seg.warn[aria-pressed="true"] { color: #3a2c00; }
+      }
       .sortsel {
         border: 2px solid var(--line); border-radius: 999px; background: var(--card);
         color: var(--ink); font: inherit; font-weight: 700; font-size: .85rem; padding: 4px 10px;
@@ -136,7 +148,7 @@
         background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
         padding: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px;
       }
-      .card.unconfirmed { border-style: dashed; border-color: var(--yellow); }
+      .card.unconfirmed { border: 2px dashed var(--yellow); background: color-mix(in srgb, var(--yellow-pale) 32%, var(--card)); }
       .card-top { display: flex; gap: 12px; align-items: flex-start; }
       .thumb {
         flex: 0 0 auto; width: 56px; height: 56px; border-radius: 14px;
@@ -152,8 +164,8 @@
       .badge { font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 1px 8px; }
       .badge.oshi { background: var(--yellow-pale); color: #9a6b00; border: 1px solid var(--yellow); }
       @media (prefers-color-scheme: dark) { .badge.oshi { color: var(--yellow); } }
-      .badge.unconf { background: var(--yellow-pale); color: #9a6b00; border: 1px dashed var(--yellow); }
-      @media (prefers-color-scheme: dark) { .badge.unconf { color: var(--yellow); } }
+      .badge.conf { background: var(--green-pale); color: var(--green); border: 1.5px solid var(--green); }
+      .badge.unconf { background: var(--yellow); color: #5c4300; border: 1.5px solid #d99a06; }
       .badge.char { background: var(--pink-pale); color: var(--pink); }
       .badge.urgent { background: var(--red-pale); color: var(--red); }
       .badge.ended { background: var(--bg-soft); color: var(--ink-soft); border: 1px solid var(--line); }
@@ -303,7 +315,11 @@
       <section id="view-list">
         <div class="toolbar">
           <input class="search" id="searchInput" type="search" placeholder="名前・キャラ・場所で検索" aria-label="検索" />
-          <button class="chip" id="filterUnconf" aria-pressed="false">未確認のみ</button>
+          <div class="conf-filter" role="group" aria-label="確認状態で絞り込み">
+            <button type="button" class="conf-seg" data-conf="all" aria-pressed="true">すべて<span class="cnt" id="cntAll">0</span></button>
+            <button type="button" class="conf-seg warn" data-conf="unconf" aria-pressed="false">未確認のみ<span class="cnt" id="cntUnconf">0</span></button>
+            <button type="button" class="conf-seg ok" data-conf="conf" aria-pressed="false">確認済みのみ<span class="cnt" id="cntConf">0</span></button>
+          </div>
           <button class="chip" id="filterOshi" aria-pressed="false">推しのみ</button>
           <select class="sortsel" id="sortSel" aria-label="並び順">
             <option value="deadline">締切が近い順</option>
@@ -725,7 +741,7 @@
       var state = {
         view: "goods",           /* goods | tickets | calendar */
         query: "",
-        onlyUnconf: false,
+        confFilter: "all",       /* all | unconf | conf */
         onlyOshi: false,
         sort: "deadline",
         calCursor: null,         /* Date: 表示中の月 */
@@ -811,8 +827,7 @@
       /* ---------- list rendering ---------- */
       function kindOfView() { return state.view === "tickets" ? "ticket" : "goods"; }
 
-      function matchesFilters(it) {
-        if (state.onlyUnconf && it.confirmed) return false;
+      function matchesBase(it) {
         if (state.onlyOshi && favCharsOf(it).length === 0) return false;
         if (state.query) {
           var hay = (it.name + " " + it.char + " " + it.place + " " + it.note).toLowerCase();
@@ -861,10 +876,12 @@
             '" aria-pressed="' + (it.status === s.key) + '">' + s.label + "</button>";
         }).join("");
         var badges = "";
+        badges += it.confirmed
+          ? '<span class="badge conf">✓ 確認済み</span>'
+          : '<span class="badge unconf">⚠ 未確認</span>';
         if (it.category) badges += '<span class="badge char">' + esc(it.category) + "</span>";
         var favs = favCharsOf(it);
         if (favs.length) badges += '<span class="badge oshi">⭐ 推し：' + esc(favs.join("・")) + "</span>";
-        if (!it.confirmed) badges += '<span class="badge unconf">未確認情報</span>';
         badges += urgencyBadge(it);
 
         var rows = "";
@@ -913,7 +930,20 @@
 
       function renderList() {
         var kind = kindOfView();
-        var list = sortItems(items.filter(function (it) { return it.kind === kind && matchesFilters(it); }));
+        var base = items.filter(function (it) { return it.kind === kind && matchesBase(it); });
+        var nConf = 0, nUnconf = 0;
+        base.forEach(function (it) { if (it.confirmed) nConf++; else nUnconf++; });
+        $("cntAll").textContent = base.length;
+        $("cntUnconf").textContent = nUnconf;
+        $("cntConf").textContent = nConf;
+        document.querySelectorAll(".conf-seg").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-conf") === state.confFilter ? "true" : "false");
+        });
+        var list = sortItems(base.filter(function (it) {
+          if (state.confFilter === "unconf") return !it.confirmed;
+          if (state.confFilter === "conf") return it.confirmed;
+          return true;
+        }));
         $("cardGrid").innerHTML = list.map(cardHTML).join("");
         $("emptyState").classList.toggle("hidden", list.length > 0);
         var total = items.filter(function (it) { return it.kind === kind; }).length;
@@ -982,7 +1012,7 @@
           if (datePart(it.start) === key && !info.period) tags.push("開始日");
           if (it.category) tags.push(it.category);
           tags.push(statusLabel(it.kind, it.status).label);
-          if (!it.confirmed) tags.push("未確認");
+          tags.push(it.confirmed ? "✓確認済み" : "⚠未確認");
           var thumb = it.image
             ? '<span class="thumb"><span aria-hidden="true">' + esc(it.icon || "🧸") + '</span><img src="' + esc(it.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></span>'
             : '<span class="thumb" aria-hidden="true">' + esc(it.icon || "🧸") + "</span>";
@@ -1013,10 +1043,11 @@
 
       /* ---------- filters ---------- */
       $("searchInput").addEventListener("input", function (e) { state.query = e.target.value.trim(); renderList(); });
-      $("filterUnconf").addEventListener("click", function () {
-        state.onlyUnconf = !state.onlyUnconf;
-        this.setAttribute("aria-pressed", state.onlyUnconf);
-        renderList();
+      document.querySelectorAll(".conf-seg").forEach(function (b) {
+        b.addEventListener("click", function () {
+          state.confFilter = b.getAttribute("data-conf");
+          renderList();
+        });
       });
       $("filterOshi").addEventListener("click", function () {
         state.onlyOshi = !state.onlyOshi;
