@@ -1,0 +1,37 @@
+name: ちいかわ情報の自動収集
+
+on:
+  schedule:
+    # 3時間おき(日本時間 0:17, 3:17, 6:17 ...)
+    - cron: "17 */3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chiikawa-news
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ニュースを集める
+        run: python3 scripts/fetch_chiikawa_news.py
+      - name: 変更があればコミット
+        run: |
+          if git diff --quiet -- news.js; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "chiikawa-news-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.js
+          git commit -m "ちいかわ情報を更新"
+          git pull --rebase --autostash
+          git push

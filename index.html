@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="apple-mobile-web-app-title" content="ちいかわ情報" />
+<link rel="icon" href="data:," />
+<title>ちいかわ情報あつめ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff8ef; --bg-dot:#ffe3ea;
+    --card:#ffffff; --ink:#3b2f2f; --muted:#8a7a75; --line:#f1dccf;
+    --pink:#ff8fab; --pink-soft:#ffe4ec; --yellow:#ffd66b; --yellow-soft:#fff3c8;
+    --blue:#8ec5ff; --blue-soft:#e3f1ff; --green:#7fd6b0; --green-soft:#ddf6ea;
+    --purple:#b9a3ff; --purple-soft:#eee8ff; --gray-soft:#f1ece8;
+    --shadow:0 3px 0 rgba(120,80,60,.12), 0 10px 24px -14px rgba(120,80,60,.35);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#201a1d; --bg-dot:#2c2226;
+      --card:#2b2327; --ink:#f7ece8; --muted:#bba9a4; --line:#46383d;
+      --pink-soft:#4a2a35; --yellow-soft:#463b1e; --blue-soft:#1f3347; --green-soft:#1d3a2f;
+      --purple-soft:#332b4d; --gray-soft:#3a3034;
+      --shadow:0 3px 0 rgba(0,0,0,.35), 0 10px 24px -14px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;
+    background:var(--bg);
+    background-image:radial-gradient(var(--bg-dot) 2px, transparent 2.5px);
+    background-size:22px 22px;
+    line-height:1.6;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+  header h1{margin:4px 0 2px; font-size:1.6rem; font-weight:800; letter-spacing:.02em}
+  header h1 span{background:linear-gradient(transparent 62%, var(--yellow) 62%); padding:0 4px}
+  .meta{color:var(--muted); font-size:.85rem; display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+  .pill{display:inline-flex; align-items:center; gap:4px; padding:2px 10px; border-radius:999px; font-size:.78rem; font-weight:700}
+  .pill.new{background:var(--pink); color:#fff}
+  .pill.warn{background:var(--yellow-soft)}
+  button{font:inherit; color:inherit; cursor:pointer}
+  .linkbtn{border:none; background:none; color:var(--muted); text-decoration:underline; font-size:.8rem; padding:0}
+
+  .official{display:flex; gap:8px; overflow-x:auto; padding:12px 2px 4px; scrollbar-width:none}
+  .official a{flex:none; text-decoration:none; color:var(--ink); background:var(--card); border:2px solid var(--line);
+    border-radius:999px; padding:6px 12px; font-size:.82rem; font-weight:700; box-shadow:var(--shadow)}
+
+  section.box{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px 16px; margin-top:16px}
+  h2{font-size:1rem; margin:0 0 8px; font-weight:800}
+  .upcoming{list-style:none; margin:0; padding:0}
+  .upcoming li{display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-top:1px dashed var(--line)}
+  .upcoming li:first-child{border-top:none}
+  .day{flex:none; width:58px; text-align:center; background:var(--yellow-soft); border-radius:12px; padding:3px 0; font-weight:800; font-size:.85rem; line-height:1.3}
+  .day small{display:block; font-weight:500; font-size:.7rem; color:var(--muted)}
+  .day.today{background:var(--pink); color:#fff}
+  .day.today small{color:#fff}
+  .upcoming a{color:var(--ink); text-decoration:none; font-size:.9rem}
+
+  .controls{position:sticky; top:0; z-index:5; background:var(--bg); padding:12px 0 8px; margin-top:8px}
+  .search{width:100%; border:2px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:9px 16px; font:inherit; font-size:.95rem}
+  .tabs{display:flex; gap:6px; overflow-x:auto; margin-top:8px; scrollbar-width:none}
+  .tabs button{flex:none; border:2px solid var(--line); background:var(--card); border-radius:999px; padding:5px 12px; font-size:.82rem; font-weight:700}
+  .tabs button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
+  .tabs .count{opacity:.6; font-weight:500; margin-left:3px}
+
+  .list{list-style:none; margin:8px 0 0; padding:0; display:grid; gap:10px}
+  .item{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:12px 14px; display:grid; grid-template-columns:1fr auto; gap:4px 10px}
+  .item.unread{outline:2px solid var(--pink)}
+  .item a.title{color:var(--ink); text-decoration:none; font-weight:700; font-size:.98rem; grid-column:1}
+  .item a.title:visited{color:var(--muted)}
+  .item .sub{grid-column:1; display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:.78rem; color:var(--muted)}
+  .star{grid-column:2; grid-row:1 / span 2; align-self:center; border:none; background:none; font-size:1.4rem; line-height:1; padding:4px; color:var(--line)}
+  .star[aria-pressed="true"]{color:var(--yellow)}
+  .cat{padding:1px 8px; border-radius:999px; font-weight:700; color:var(--ink)}
+  .cat.goods{background:var(--pink-soft)} .cat.collab{background:var(--blue-soft)}
+  .cat.kuji{background:var(--yellow-soft)} .cat.event{background:var(--green-soft)}
+  .cat.anime{background:var(--purple-soft)} .cat.other{background:var(--gray-soft)}
+  .date{background:var(--yellow); color:#3b2f2f; padding:1px 8px; border-radius:999px; font-weight:800}
+  .empty{text-align:center; color:var(--muted); padding:30px 10px}
+  .more{display:block; margin:14px auto 0; border:2px solid var(--line); background:var(--card); border-radius:999px; padding:8px 20px; font-weight:700}
+  footer{margin-top:28px; color:var(--muted); font-size:.75rem; text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span>ちいかわ情報あつめ</span></h1>
+    <div class="meta">
+      <span id="updated">読み込み中…</span>
+      <span id="newCount"></span>
+      <button class="linkbtn" id="markRead" hidden>ぜんぶ既読にする</button>
+    </div>
+    <nav class="official" aria-label="公式リンク">
+      <a href="https://chiikawamarket.jp/" target="_blank" rel="noopener">🛒 ちいかわマーケット</a>
+      <a href="https://x.com/chiikawa_kouhou" target="_blank" rel="noopener">📣 グッズ公式 X</a>
+      <a href="https://x.com/ngnchiikawa" target="_blank" rel="noopener">✏️ ナガノ X</a>
+      <a href="https://anime.chiikawa.info/" target="_blank" rel="noopener">📺 アニメ公式</a>
+    </nav>
+  </header>
+
+  <section class="box" id="upcomingBox" hidden>
+    <h2>📅 もうすぐ発売・開催</h2>
+    <ul class="upcoming" id="upcoming"></ul>
+  </section>
+
+  <div class="controls">
+    <input class="search" id="q" type="search" placeholder="キーワードでしぼる(例:ぬいぐるみ、ハチワレ)" />
+    <div class="tabs" id="tabs" role="toolbar" aria-label="カテゴリ"></div>
+  </div>
+
+  <ul class="list" id="list"></ul>
+  <button class="more" id="more" hidden>もっと見る</button>
+
+  <footer>
+    Google ニュースから3時間おきに自動で集めています。発売日はタイトルから読み取った目安なので、必ず公式で確認してね。
+  </footer>
+</div>
+
+<script src="news.js"></script>
+<script>
+(() => {
+  const DATA = window.CHIIKAWA_NEWS || {items: [], categories: []};
+  const PAGE = 40;
+  const store = {
+    get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  };
+
+  const labels = Object.fromEntries(DATA.categories.map(c => [c.key, c.label]));
+  const favs = new Set(store.get("chiikawa.favs", []));
+  const lastVisit = store.get("chiikawa.lastVisit", null);
+  let state = {cat: "all", q: "", shown: PAGE};
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const seenAt = i => i.firstSeen || i.published;
+  const isUnread = i => lastVisit && seenAt(i) > lastVisit;
+
+  function rel(iso){
+    const diff = (Date.now() - new Date(iso)) / 60000;
+    if (diff < 60) return `${Math.max(1, Math.round(diff))}分前`;
+    if (diff < 1440) return `${Math.round(diff/60)}時間前`;
+    if (diff < 1440*7) return `${Math.round(diff/1440)}日前`;
+    const d = new Date(iso); return `${d.getMonth()+1}/${d.getDate()}`;
+  }
+  const todayStr = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
+  const WD = "日月火水木金土";
+  function fmtDate(s){ const d = new Date(s + "T00:00:00"); return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`; }
+
+  // 更新時刻と新着数
+  if (DATA.updated){
+    $("updated").textContent = `最終更新 ${rel(DATA.updated)}`;
+  } else {
+    $("updated").textContent = "まだデータがありません(初回の自動収集待ち)";
+  }
+  const unreadCount = DATA.items.filter(isUnread).length;
+  if (unreadCount){
+    $("newCount").innerHTML = `<span class="pill new">前回から +${unreadCount}件</span>`;
+    $("markRead").hidden = false;
+  }
+  if (DATA.errors && DATA.errors.length){
+    $("updated").insertAdjacentHTML("afterend", `<span class="pill warn" title="${esc(DATA.errors.join("\n"))}">一部取得失敗</span>`);
+  }
+  $("markRead").onclick = () => {
+    store.set("chiikawa.lastVisit", new Date().toISOString());
+    location.reload();
+  };
+  // 次に開いたとき用に、今回の訪問時刻を記録(今回の表示には影響しない)
+  store.set("chiikawa.lastVisit", new Date().toISOString());
+
+  // もうすぐ発売・開催(今日の3日前〜30日後、タイトルに日付があるもの)
+  (function upcoming(){
+    const t = new Date(todayStr());
+    const from = new Date(t); from.setDate(from.getDate() - 3);
+    const to = new Date(t); to.setDate(to.getDate() + 30);
+    const seen = new Set();
+    const ups = DATA.items
+      .filter(i => i.date && new Date(i.date) >= from && new Date(i.date) <= to)
+      .filter(i => { const k = i.date + i.title.slice(0, 14); if (seen.has(k)) return false; seen.add(k); return true; })
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(0, 8);
+    if (!ups.length) return;
+    $("upcomingBox").hidden = false;
+    const today = todayStr();
+    $("upcoming").innerHTML = ups.map(i => {
+      const days = Math.round((new Date(i.date) - new Date(today)) / 86400000);
+      const sub = days === 0 ? "今日" : days > 0 ? `あと${days}日` : `${-days}日前`;
+      return `<li><div class="day${days === 0 ? " today" : ""}">${fmtDate(i.date)}<small>${sub}</small></div>
+        <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></li>`;
+    }).join("");
+  })();
+
+  function filtered(){
+    const words = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return DATA.items.filter(i => {
+      if (state.cat === "fav" && !favs.has(i.id)) return false;
+      if (state.cat === "new" && !isUnread(i)) return false;
+      if (!["all","fav","new"].includes(state.cat) && i.category !== state.cat) return false;
+      const hay = (i.title + " " + i.source).toLowerCase();
+      return words.every(w => hay.includes(w));
+    });
+  }
+
+  function renderTabs(){
+    const counts = {};
+    DATA.items.forEach(i => counts[i.category] = (counts[i.category] || 0) + 1);
+    const tabs = [["all", "すべて", DATA.items.length]];
+    if (unreadCount) tabs.push(["new", "🆕 新着", unreadCount]);
+    tabs.push(["fav", "★ 保存", favs.size]);
+    DATA.categories.forEach(c => counts[c.key] && tabs.push([c.key, c.label, counts[c.key]]));
+    $("tabs").innerHTML = tabs.map(([k, l, n]) =>
+      `<button data-cat="${k}" aria-pressed="${state.cat === k}">${esc(l)}<span class="count">${n}</span></button>`).join("");
+  }
+
+  function render(){
+    const items = filtered();
+    const list = $("list");
+    if (!items.length){
+      list.innerHTML = `<li class="empty">${state.cat === "fav" ? "☆ を押した記事がここにたまります" : "該当する情報がありません"}</li>`;
+      $("more").hidden = true;
+      return;
+    }
+    list.innerHTML = items.slice(0, state.shown).map(i => `
+      <li class="item${isUnread(i) ? " unread" : ""}">
+        <a class="title" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>
+        <div class="sub">
+          <span class="cat ${esc(i.category)}">${esc(labels[i.category] || "その他")}</span>
+          ${i.date ? `<span class="date">${fmtDate(i.date)}</span>` : ""}
+          <span>${esc(i.source || "")}</span>
+          <span>・${rel(i.published)}</span>
+        </div>
+        <button class="star" data-id="${esc(i.id)}" aria-pressed="${favs.has(i.id)}" aria-label="保存">★</button>
+      </li>`).join("");
+    $("more").hidden = items.length <= state.shown;
+  }
+
+  $("tabs").addEventListener("click", e => {
+    const b = e.target.closest("button[data-cat]"); if (!b) return;
+    state.cat = b.dataset.cat; state.shown = PAGE; renderTabs(); render();
+  });
+  $("list").addEventListener("click", e => {
+    const b = e.target.closest("button.star"); if (!b) return;
+    const id = b.dataset.id;
+    favs.has(id) ? favs.delete(id) : favs.add(id);
+    store.set("chiikawa.favs", [...favs]);
+    renderTabs(); render();
+  });
+  $("q").addEventListener("input", e => { state.q = e.target.value; state.shown = PAGE; render(); });
+  $("more").onclick = () => { state.shown += PAGE; render(); };
+
+  renderTabs(); render();
+})();
+</script>
+</body>
+</html>
