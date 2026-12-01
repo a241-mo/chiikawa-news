@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
-    <title>ちいかわグッズ管理（単体版）</title>
+    <title>ちいかわグッズ管理（GitHub統合版）</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
@@ -273,8 +273,8 @@
       <p class="today-line" id="todayLine"></p>
 
       <section class="totals" aria-label="金額の合計">
-        <div class="total-card paid"><div class="label">買った合計（支払い済み）</div><div class="amount" id="totalPaid">¥0</div></div>
-        <div class="total-card topay"><div class="label">これから払う（予約済み）</div><div class="amount" id="totalToPay">¥0</div></div>
+        <div class="total-card paid"><div class="label">使った合計（購入済み・確保済み）</div><div class="amount" id="totalPaid">¥0</div></div>
+        <div class="total-card topay"><div class="label">これから払う（予約済みグッズ）</div><div class="amount" id="totalToPay">¥0</div></div>
         <div class="total-card all"><div class="label">ぜんぶ合計</div><div class="amount" id="totalAll">¥0</div></div>
       </section>
 
@@ -325,7 +325,7 @@
       </section>
 
       <div class="data-tools">
-        <p>単体版のデータ持ち運び用：中身をJSONで書き出して、別の環境で読み込めるよ。</p>
+        <p>このページは GitHub リポジトリ「chiikawa-news」の manage.html として置く統合版だよ。初期データは本体アプリ（グッズ19件＋チケット6件＝25件）と完全一致。ここで直した内容はJSONで書き出して持ち運べるよ。</p>
         <div class="row">
           <button class="mini-btn" id="exportBtn">JSONを書き出す</button>
           <button class="mini-btn" id="importBtn">JSONを読み込む</button>
@@ -352,18 +352,16 @@
             <input type="text" id="fName" required placeholder="例：ちいかわ マグカップ" />
           </div>
           <div class="field">
-            <label for="fChar">キャラ・シリーズ</label>
-            <input type="text" id="fChar" placeholder="例：くりまんじゅう" />
+            <span class="flabel">カテゴリ</span>
+            <div class="seg" id="fCategory"></div>
           </div>
           <div class="field">
-            <span class="flabel">推し（くりまんじゅう・うさぎ など）</span>
-            <div class="seg" id="fOshi">
-              <button type="button" data-val="1" aria-pressed="false">★ 推し</button>
-            </div>
+            <label for="fChar">種類・キャラ・色など</label>
+            <input type="text" id="fChar" placeholder="例：ちいかわ／ハチワレ／うさぎ" />
           </div>
           <div class="field">
-            <label for="fPrice">価格（円・未定なら空欄）</label>
-            <input type="number" id="fPrice" min="0" step="0.01" inputmode="decimal" placeholder="例：350" />
+            <label for="fPrice">価格（税込・円／小数価格はメモ欄へ・未定なら空欄）</label>
+            <input type="number" id="fPrice" min="0" step="1" inputmode="numeric" placeholder="例：350" />
           </div>
           <div class="field">
             <label for="fIcon">アイコン（絵文字1文字）</label>
@@ -387,15 +385,15 @@
           <div class="date-grid">
             <div class="field">
               <label for="fStart">予約・申込 開始</label>
-              <input type="date" id="fStart" />
+              <input type="datetime-local" id="fStart" />
             </div>
             <div class="field">
               <label for="fDeadline">締切</label>
-              <input type="date" id="fDeadline" />
+              <input type="datetime-local" id="fDeadline" />
             </div>
             <div class="field">
-              <label for="fRelease">発売・入店日</label>
-              <input type="date" id="fRelease" />
+              <label for="fRelease">発売・発送／開催日（自由記入）</label>
+              <input type="text" id="fRelease" placeholder="例：2026年12月11日発売" />
             </div>
           </div>
           <div class="field">
@@ -425,18 +423,33 @@
     (function () {
       "use strict";
 
+      /* 状態・カテゴリは本体アプリと完全一致 */
       var GOODS_STATUS = [
-        { key: "want", label: "気になる" },
-        { key: "reserved", label: "予約済み" },
-        { key: "bought", label: "購入済み", done: true },
-        { key: "passed", label: "見送り" }
+        { key: "検討中", label: "検討中" },
+        { key: "要チェック", label: "要チェック" },
+        { key: "予約済み", label: "予約済み" },
+        { key: "購入済み", label: "購入済み", done: true },
+        { key: "見送り", label: "見送り" }
       ];
       var TICKET_STATUS = [
-        { key: "todo", label: "未申込" },
-        { key: "applied", label: "申込済み" },
-        { key: "got", label: "当選・確保", done: true },
-        { key: "passed", label: "見送り" }
+        { key: "検討中", label: "検討中" },
+        { key: "要チェック", label: "要チェック" },
+        { key: "申込済み", label: "申込済み" },
+        { key: "予約済み", label: "予約済み" },
+        { key: "当選", label: "当選", done: true },
+        { key: "落選", label: "落選" },
+        { key: "参加済み", label: "参加済み", done: true },
+        { key: "見送り", label: "見送り" }
       ];
+      var GOODS_KINDS = ["新規", "再販", "予約", "受注", "その他"];
+      var TICKET_KINDS = ["入場予約", "抽選", "先着販売", "イベント", "その他"];
+      function kindsFor(kind) { return kind === "ticket" ? TICKET_KINDS : GOODS_KINDS; }
+      /* 推し判定は本体と同じ：名前・種類・メモに推しキャラ名が含まれたら推し */
+      var FAVORITE_CHARS = ["くりまんじゅう", "うさぎ"];
+      function favCharsOf(it) {
+        var text = it.name + " " + (it.char || "") + " " + (it.note || "");
+        return FAVORITE_CHARS.filter(function (c) { return text.indexOf(c) !== -1; });
+      }
       function statusesFor(kind) { return kind === "ticket" ? TICKET_STATUS : GOODS_STATUS; }
       function statusLabel(kind, key) {
         var list = statusesFor(kind);
@@ -449,95 +462,222 @@
         seedSeq++;
         return Object.assign({
           id: "seed-" + seedSeq,
-          kind: kind, name: name, char: "", oshi: false, price: null,
+          kind: kind, name: name, category: kind === "ticket" ? "入場予約" : "新規",
+          char: "", price: null,
           icon: kind === "ticket" ? "🎟️" : "🧸", image: "", url: "",
-          status: kind === "ticket" ? "todo" : "want", confirmed: true,
-          start: "", deadline: "", release: "", place: "", note: "",
+          status: "検討中", confirmed: true,
+          start: "", deadline: "", releaseText: "", place: "", note: "",
           seq: seedSeq
         }, o || {});
       }
 
       function seedData() {
         seedSeq = 0;
+        /* 本体アプリの現行データと完全一致（グッズ19件＋チケット6件）。
+           本体の id をコメントで残す（グッズ id2 は本体で削除済み）。 */
         return [
-          /* ---------- グッズ ---------- */
+          /* ---------- グッズ（本体 id 1） ---------- */
+          seed("goods", "ちいかわ ふたつきマグカップ（セブンイレブンコラボ）", {
+            category: "予約", status: "要チェック", price: 3300, icon: "☕",
+            place: "セブンイレブン店頭のみ",
+            start: "2026-12-03T10:01", deadline: "2026-12-18",
+            releaseText: "2027年5月中旬〜下旬頃 発送予定",
+            url: "https://www.sej.co.jp/cmp/ck2612/",
+            char: "ちいかわ／ハチワレ／うさぎ（帽子部分がふた）・各 税込3,300円",
+            note: "各キャラ5,000個限定で、達し次第終了。締切は12/18だけど早めが安心。価格・発送時期は報道ベースで、公式の店舗チラシでの最終確認はまだ。"
+          }),
+          /* ---------- グッズ（本体 id 3） ---------- */
+          seed("goods", "クリスマスマーケット グッズ（受注販売）", {
+            category: "受注", status: "検討中", icon: "🎄",
+            place: "第1弾：アソビューモール／第2弾：ちいかわぽけっとグッズストア",
+            start: "2026-12-04T12:00", deadline: "2026-12-25T23:59",
+            releaseText: "第2弾（全員対象）：12/26〜1/10 ※詳細は後日",
+            note: "当初は予約販売→受注販売に変更（11/26）。第1弾はチケット保有者限定、一部グッズは受注対象外。払い戻し期限は12/2 23:59まで：11/24〜27入場分は払い戻し後も第1弾に参加可、11/28以降分は払い戻すと参加不可（報道ベース）。チケットの有無は未確認。"
+          }),
+          /* ---------- グッズ（本体 id 4） ---------- */
+          seed("goods", "ちいかわ カフェカップポーチ（セブンイレブンコラボ）", {
+            category: "新規", status: "見送り", price: 2640, icon: "👝",
+            place: "セブンイレブン", releaseText: "2026年12月18日〜発売",
+            url: "https://www.sej.co.jp/cmp/ck2612/",
+            note: "セブンフェア「冬もちいかわとワクワクしよっ！」関連グッズ。メモの参考欄から追加。"
+          }),
+          /* ---------- グッズ（本体 id 5） ---------- */
+          seed("goods", "ちいかわ ステンレスタンブラー（セブンイレブンコラボ）", {
+            category: "新規", status: "見送り", price: 2420, icon: "🥤",
+            place: "セブンイレブン", releaseText: "2026年12月3日〜発売",
+            url: "https://www.sej.co.jp/cmp/ck2612/",
+            char: "カフェカップver.／ペールトーンver.・各 税込2,420円",
+            note: "セブンフェア「冬もちいかわとワクワクしよっ！」関連グッズ。メモの参考欄から追加。"
+          }),
+          /* ---------- グッズ（本体 id 6） ---------- */
+          seed("goods", "ちいかわ 中華まん風収納ケース付きオリジナルエコバッグ（セブンイレブンコラボ）", {
+            category: "新規", status: "検討中", price: 1540, icon: "🛍️",
+            place: "セブンイレブン", releaseText: "2026年12月18日〜発売",
+            url: "https://www.sej.co.jp/cmp/ck2612/",
+            note: "セブンフェア「冬もちいかわとワクワクしよっ！」関連グッズ。メモの参考欄から追加。"
+          }),
+          /* ---------- グッズ（本体 id 7） ---------- */
+          seed("goods", "ちいかわ 中華まん袋風ポーチ（セブンイレブンコラボ）", {
+            category: "新規", status: "検討中", price: 1650, icon: "👛",
+            place: "セブンイレブン", releaseText: "2026年12月3日〜発売",
+            url: "https://www.sej.co.jp/cmp/ck2612/",
+            note: "セブンフェア「冬もちいかわとワクワクしよっ！」関連グッズ。メモの参考欄から追加。"
+          }),
+          /* ---------- グッズ（本体 id 8） ---------- */
+          seed("goods", "エニマイくじ（セブンイレブンコラボ）", {
+            category: "新規", status: "検討中", price: 950, icon: "🎁",
+            place: "セブンイレブン", releaseText: "2026年12月12日〜",
+            url: "https://www.sej.co.jp/cmp/ck2612/",
+            char: "1回 税込950円",
+            note: "セブンフェア「冬もちいかわとワクワクしよっ！」関連。メモの参考欄から追加。"
+          }),
+          /* ---------- グッズ（本体 id 9） ---------- */
+          seed("goods", "Talking ちいかわ Fluffy Time 追加生産・再追加予約", {
+            category: "再販", status: "見送り", icon: "🧣",
+            place: "トーキング（Talking）", start: "2026-11-13T18:00",
+            releaseText: "アイテムごとに2026年12月下旬〜2027年1月下旬、入荷次第発送",
+            url: "https://kaho-memo.com/entry/chiikawa-fluffy-time-talking-restock-2026-11",
+            char: "ファーバッグ各5,500円／ファーマフラー各3,300円／ファーハット各4,180円／ボアブルゾン8,250円（税込）",
+            note: "受付状況は11/16時点の確認。終了日未確認で、予定数量に達し次第終了。今も受付中かは要確認。"
+          }),
+          /* ---------- グッズ（本体 id 10） ---------- */
+          seed("goods", "ちいかわクリニック第2弾 GPSBOX ナースになっちゃった…！お助けフィギュアコレクションVol.1", {
+            category: "新規", status: "検討中", price: 1650, icon: "💊",
+            place: "ちいかわらんど／ちいかわマーケット／クリニック特設会場",
+            start: "2026-12-11T11:00", releaseText: "2026年12月11日発売",
+            url: "https://nijimen.kusuguru.co.jp/topics/668524",
+            char: "全4種ランダム・単品 税込1,650円／BOX（4個入）6,600円",
+            note: "ちいかわクリニック第2弾。マーケットは12/11 11:00〜。"
+          }),
+          /* ---------- グッズ（本体 id 11） ---------- */
+          seed("goods", "ちいかわクリニック第2弾 歯なみんなのマスコット", {
+            category: "新規", status: "検討中", price: 1540, icon: "🦷",
+            place: "ちいかわらんど／ちいかわマーケット／クリニック特設会場",
+            start: "2026-12-11T11:00",
+            releaseText: "2026年12月11日発売／予約・数量限定分は2027年4月中旬以降発送",
+            url: "https://nijimen.kusuguru.co.jp/topics/668524",
+            char: "全9種・各 税込1,540円",
+            note: "ちいかわクリニック第2弾。マーケットは12/11 11:00〜。"
+          }),
+          /* ---------- グッズ（本体 id 12） ---------- */
+          seed("goods", "ちいかわクリニック オンラインくじ ないぞういろいろマスコット", {
+            category: "新規", status: "検討中", price: 990, icon: "🩺",
+            place: "ちいかわマーケット「ちいかわくじ」（オンラインのみ）",
+            start: "2026-12-11T11:00",
+            releaseText: "2026年12月11日11:00〜（終了日未確認）",
+            url: "https://nijimen.kusuguru.co.jp/topics/668524",
+            char: "全9種・1回 税込990円、1日5回まで",
+            note: "当初11/27発売予定が12/11に変更されたもの。"
+          }),
+          /* ---------- グッズ（本体 id 13） ---------- */
+          seed("goods", "ちいかわ ウエハース エールカードコレクション（バンダイ）", {
+            category: "新規", status: "要チェック", price: 176, icon: "🍬",
+            place: "コンビニ・スーパー・ドン・キホーテ・ホビーショップ等の菓子売場",
+            releaseText: "2026年12月発売（具体的な日付は未確認）",
+            url: "https://prizenavi.com/14310/",
+            char: "全25種・税込176円（食玩）"
+          }),
+          /* ---------- グッズ（本体 id 14） ---------- */
+          seed("goods", "ちいかわ焼き 新マスコット（モモンガ／くりまんじゅう／ラッコ）", {
+            category: "新規", status: "検討中", price: 1650, icon: "🧸",
+            place: "ちいかわ焼き 3店舗（幕張新都心・横浜ワールドポーターズ・名古屋PARCO）",
+            start: "2026-11-27", releaseText: "2026年11月27日〜発売",
+            url: "https://chiifan.com/articles/608.html",
+            char: "マスコット3種・各 税込1,650円／保冷ランチバッグ 2,530円",
+            note: "グッズのオンライン販売なし。幕張・名古屋は日により入店事前予約制。"
+          }),
+          /* ---------- グッズ（本体 id 15） ---------- */
           seed("goods", "ちいかわ焼き 冬季限定 くりまんじゅう「甘酒ミルククリーム」", {
-            char: "くりまんじゅう", oshi: true, price: 350, icon: "🥛",
-            start: "2026-12-07", deadline: "2027-01-11", place: "ちいかわ焼き（横浜・名古屋・幕張）",
-            note: "販売期間は店舗で違うよ。横浜・名古屋：12/7〜13、12/28〜1/3／幕張：12/7〜1/11。幕張・名古屋は前日10:00からの入店予約が必要。横浜の予約要否は未確認。"
+            category: "新規", status: "検討中", price: 350, icon: "🥛",
+            place: "ちいかわ焼き（横浜ワールドポーターズ／名古屋PARCO／イオンモール幕張新都心）",
+            releaseText: "横浜・名古屋：12/7〜13、12/28〜2027/1/3／幕張：12/7〜2027/1/11",
+            note: "⭐推し：くりまんじゅう。冬季限定味。幕張・名古屋は前日10:00先着の入店予約が必要（チケット欄に登録済み）。横浜の入店予約の要否は未確認。出典：ORICONニュース（2026-11-27）"
           }),
-          seed("goods", "セブンイレブン コラボマグカップ", {
-            icon: "☕", start: "2026-12-03", deadline: "2026-12-18", place: "セブンイレブン店頭",
-            note: "店頭予約は12/3 10:01から。価格は未発表。"
+          /* ---------- グッズ（本体 id 16） ---------- */
+          seed("goods", "ちいかわ まんまる焼き（シール付き）", {
+            category: "新規", status: "要チェック", icon: "🍫",
+            place: "セブン-イレブン限定", releaseText: "2026-12-01〜",
+            char: "シール全9種",
+            note: "確認済み（2026-12-01、バンダイ発表ベース）：チョコレート味、税込250.56円（税別232円）。シール全9種、焼き印全9種。数量限定、なくなり次第終了。"
           }),
+          /* ---------- グッズ（本体 id 17） ---------- */
+          seed("goods", "セブン-イレブン コラボフード5種（12/1〜）", {
+            category: "新規", status: "要チェック", icon: "🍱",
+            place: "セブン-イレブン", releaseText: "2026-12-01〜",
+            char: "三ツ星のオムライス／克服しちゃった！ブロッコリーの森サラダ／きのこクリームスープ／モモンガの包まれオムレット／あくむのぐるぐるスムージー ベリーミックス",
+            note: "確認済み（2026-12-01、セブン公式発表ベースの複数報道で一致）：三ツ星のオムライス 税込537.84円／克服しちゃった！ブロッコリーの森サラダ 税込321.84円／きのこクリームスープ 税込386.64円／モモンガの包まれオムレット 税込302.40円／あくむのぐるぐるスムージー ベリーミックス 税込420.12円（スムージー取扱店限定）。"
+          }),
+          /* ---------- グッズ（本体 id 18） ---------- */
           seed("goods", "カードダス アニメちいかわ", {
-            icon: "🃏", price: 220, release: "2026-12-04", note: "1パック ¥220。"
+            category: "新規", status: "要チェック", price: 220, icon: "🃏",
+            place: "カードダス自販機ほか",
+            releaseText: "2026-12-04発売（自販機版は12月上旬・1回¥200）",
+            char: "1パック3枚入り・全30種（うちシークレット3種はめくると絵柄が変わる）／BOX20パック ¥4,400",
+            note: "確認済み（2026-12-01、バンダイ発表ベースの複数報道で一致）：1パック220円（税込）・3枚入り、全30種。シークレット3種はめくると絵柄が変わる。12/4発売。"
           }),
-          seed("goods", "三ツ星のオムライス", {
-            char: "セブンイレブン フェア", icon: "🍳", price: 537.84,
-            release: "2026-12-01", place: "セブンイレブン"
+          /* ---------- グッズ（本体 id 19） ---------- */
+          seed("goods", "ちいかわ 捕まっちゃった！ハチワレのトルティーヤ巻き巻き", {
+            category: "新規", status: "要チェック", icon: "🌯",
+            place: "セブン-イレブン（沖縄除く）", releaseText: "2026-11-30〜",
+            note: "確認済み（2026-12-01）：税込321.84円（税別298円）。チリコンカンとマッシュポテト、野菜のラップロール。"
           }),
-          seed("goods", "ブロッコリーの森サラダ", {
-            char: "セブンイレブン フェア", icon: "🥦", price: 321.84,
-            release: "2026-12-01", place: "セブンイレブン"
-          }),
-          seed("goods", "きのこクリームスープ", {
-            char: "セブンイレブン フェア", icon: "🍄", price: 386.64,
-            release: "2026-12-01", place: "セブンイレブン"
-          }),
-          seed("goods", "モモンガの包まれオムレット", {
-            char: "モモンガ", icon: "🍰", price: 302.40,
-            release: "2026-12-01", place: "セブンイレブン"
-          }),
-          seed("goods", "あくむのぐるぐるスムージー", {
-            icon: "🥤", price: 420.12, release: "2026-12-01",
-            place: "セブンイレブン", note: "スムージー取扱店のみ。"
-          }),
-          seed("goods", "ちいかわ まんまる焼き チョコ味", {
-            icon: "🍫", price: 250.56, release: "2026-12-01", place: "セブンイレブン",
-            note: "セブン限定。おまけシール全9種、数量限定。"
-          }),
-          seed("goods", "ハチワレのトルティーヤ巻き巻き", {
-            char: "ハチワレ", icon: "🌯", price: 321.84,
-            release: "2026-11-30", place: "セブンイレブン"
-          }),
-          seed("goods", "草むしり検定の背徳ラーメン", {
-            icon: "🍜", price: 496.80, release: "2026-12-02",
-            place: "セブンイレブン", note: "おまけシール全3種。"
-          }),
-          seed("goods", "GU ちいかわ ポーチ", {
-            icon: "👝", place: "GU", note: "価格は未登録。分かったら編集で足してね。"
+          /* ---------- グッズ（本体 id 20） ---------- */
+          seed("goods", "ちいかわ 草むしり検定合格おめでとう！背徳ラーメン", {
+            category: "新規", status: "要チェック", icon: "🍜",
+            place: "セブン-イレブン", releaseText: "2026-12-02〜",
+            char: "シール全3種",
+            note: "確認済み（2026-12-01）：税込496.80円（税別460円）。太麺・豚骨醤油、小さめサイズ。"
           }),
 
           /* ---------- チケット・入店予約 ---------- */
-          seed("ticket", "ちいかわクリニック第2弾 入店抽選（LINE）", {
-            icon: "🏥", price: 0, start: "2026-12-01", deadline: "2026-12-03",
-            release: "2026-12-11", place: "全国7会場",
-            note: "LINE抽選。入店期間は12/11〜14、入店無料。申込は12/1 11:00〜12/3 23:59。"
+          /* ---------- チケット（本体 id 1） ---------- */
+          seed("ticket", "ちいかわ焼き 入店事前予約（幕張・名古屋）", {
+            category: "入場予約", status: "検討中", icon: "🎟️",
+            place: "イオンモール幕張新都心店／名古屋PARCO店",
+            releaseText: "幕張：11/27〜12/25の全日／名古屋：11/27〜12/6の全日＋以降は土日祝日",
+            url: "https://www.chiikawa-yaki.com/",
+            note: "各来店日の前日10:00から先着受付開始。当日も空きがあれば予約可。公式サイトの店舗別リンクから申込（確認メールからSMS認証が必要）。横浜ワールドポーターズ店はフリー入場で対象外。"
           }),
-          seed("ticket", "ちいかわクリスマスマーケット チケット返金", {
-            icon: "🎄", deadline: "2026-12-02",
-            note: "返金締切は12/2 23:59。11/24〜27入場分は返金後も第1弾受注に参加できるけど、11/28以降の入場分は参加できなくなる。未使用チケットのみ対象（報道ベース）。"
+          /* ---------- チケット（本体 id 2） ---------- */
+          seed("ticket", "ちいかわらんど クリニック第2弾の入店方法", {
+            category: "その他", status: "検討中", icon: "🏥",
+            place: "ちいかわらんど各店", releaseText: "第2弾は12月11日〜",
+            note: "入店方法はまだ未発表。後日ちいかわらんど公式Xで発表予定。らんどは普段は予約不要で、新商品発売日など混雑日だけ入店予約が発生する。"
           }),
-          seed("ticket", "ちいかわベビーカステラ京都錦店 LINE抽選", {
-            icon: "🧇", start: "2026-12-02", deadline: "2026-12-05",
-            release: "2026-12-14", place: "京都・錦店",
-            note: "抽選は12/2 18:00〜12/5 18:00。入店期間は12/14〜20。"
+          /* ---------- チケット（本体 id 3） ---------- */
+          seed("ticket", "ちいかわクリニック第1弾 催事8会場 入店予約（先着）", {
+            category: "入場予約", status: "検討中", price: 0, icon: "🏥",
+            place: "催事8会場（第2弾の7会場＋キデイランド大阪梅田店POP UP）",
+            releaseText: "入店対象：12月1日〜10日（大阪梅田会場は12月9日まで）",
+            url: "https://chiikawa-info.jp/p26/chiikawaclinic",
+            note: "各入店日の前日18:00から先着受付（例：12/1入店分は11/30 18:00開始）。LINE公式「ちいかわクリニック 整理券ご案内」から。顔写真・氏名登録必須。入場無料。"
           }),
-          seed("ticket", "ちいかわクリニック第1弾 先着予約", {
-            icon: "🏥", start: "2026-11-30", deadline: "2026-12-09", place: "各会場",
-            note: "12/1〜10の入店分は、来店前日の18:00から先着予約。"
+          /* ---------- チケット（本体 id 4） ---------- */
+          seed("ticket", "ちいかわクリニック第2弾 催事7会場 入店予約（LINE抽選）", {
+            category: "抽選", status: "検討中", price: 0, icon: "🏥",
+            place: "東京駅一番街／銀座／名古屋PARCO／札幌アピア／仙台PARCO／広島パルコ／アミュプラザくまもと",
+            start: "2026-12-01T11:00", deadline: "2026-12-03T23:59",
+            releaseText: "入店対象：12月11日〜14日／当選発表：12月4日",
+            url: "https://chiikawa-info.jp/p26/chiikawaclinic",
+            note: "LINE公式「ちいかわクリニック 整理券ご案内」から応募。顔写真・氏名登録必須、当日は本人確認書類の原本が必要。二次先着は会場別に12/4〜6の20:00〜（空きがある場合のみ）。12/15以降の入店分は前日18:00〜の先着受付。入場無料。"
           }),
-          seed("ticket", "ちいかわクリニック第2弾 先着予約（落選時）", {
-            icon: "🏥", start: "2026-12-04", confirmed: false, place: "各会場",
-            note: "抽選に外れても12/4 20:00から会場ごとに先着予約があるという二次情報。未確認。"
+          /* ---------- チケット（本体 id 5） ---------- */
+          seed("ticket", "ちいかわベビーカステラ 京都錦店 入店予約（LINE抽選）", {
+            category: "抽選", status: "検討中", icon: "🧇",
+            place: "ちいかわベビーカステラ 京都錦店（錦市場）",
+            start: "2026-12-02T18:00", deadline: "2026-12-05T18:00",
+            releaseText: "入店対象：12月14日〜20日／結果発表：12月7日",
+            url: "https://www.chiikawamogumogu.jp/2026/10/28/post-2535/",
+            note: "「ちいかわもぐもぐ本舗」LINE公式から抽選申込。週替わり受付：12/21〜27分は12/9 18:00〜12/12 18:00（結果12/14）、12/28〜1/3分は12/16 18:00〜12/19 18:00（結果12/21）。2027年1月3日まで完全入れ替え制、当選チケットがないと入店不可。"
           }),
-          seed("ticket", "ちいかわ焼き 入店予約（幕張・名古屋）", {
-            icon: "🎟️", place: "ちいかわ焼き 幕張・名古屋",
-            note: "来店前日の10:00から入店予約。横浜店の予約要否は未確認。"
-          }),
-          seed("ticket", "ちいかわレストラン OKINAWA 予約チケット", {
-            icon: "🍽️", place: "沖縄", note: "ローソンチケットで販売。締切は毎週水曜22:00。"
+          /* ---------- チケット（本体 id 6） ---------- */
+          seed("ticket", "ちいかわレストラン OKINAWA 予約整理券（ローチケ）", {
+            category: "先着販売", status: "見送り", icon: "🍽️",
+            place: "浦添PARCO CITY 1階（沖縄）",
+            start: "2026-11-22T12:00", deadline: "2026-12-09T22:00",
+            releaseText: "12月5日〜11日入店分（以降も週ごとに受付）",
+            url: "https://l-tike.com/search/?keyword=ちいかわ&order=asc&page=0&sort=1",
+            note: "週ごとの締切：12/12〜18分は〜12/16 22:00、12/19〜25分は〜12/23 22:00、12/26〜1/1分は〜12/30 22:00。Lコード：89112、スマホ受付のみ。料金は未確認。池袋パルコ店分は12月各週とも予定枚数終了。"
           })
         ];
       }
@@ -560,16 +700,26 @@
       function $(id) { return document.getElementById(id); }
       function pad(n) { return (n < 10 ? "0" : "") + n; }
       function toKey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+      function datePart(v) {
+        var m = /^(\d{4}-\d{2}-\d{2})/.exec(v || "");
+        return m ? m[1] : "";
+      }
+      function timePart(v) {
+        var m = /T(\d{2}:\d{2})/.exec(v || "");
+        return m ? m[1] : "";
+      }
       function parseKey(key) {
-        if (!key) return null;
-        var p = key.split("-");
+        var dp = datePart(key);
+        if (!dp) return null;
+        var p = dp.split("-");
         return new Date(+p[0], +p[1] - 1, +p[2]);
       }
       function fmtDate(key) {
         var d = parseKey(key);
         if (!d) return "";
         var dow = "日月火水木金土"[d.getDay()];
-        return (d.getMonth() + 1) + "/" + d.getDate() + "（" + dow + "）";
+        var t = timePart(key);
+        return (d.getMonth() + 1) + "/" + d.getDate() + "（" + dow + "）" + (t ? " " + t : "");
       }
       function fmtMoney(n) {
         if (n === null || n === undefined || isNaN(n)) return "価格未定";
@@ -606,11 +756,15 @@
 
       /* ---------- totals ---------- */
       function renderTotals() {
+        /* 本体と同じ定義：使った分＝購入済みグッズ＋確保系チケット、
+           これから払う分＝予約済みグッズ */
         var paid = 0, toPay = 0;
+        var ticketPaid = ["申込済み", "予約済み", "当選", "参加済み"];
         items.forEach(function (it) {
           if (typeof it.price !== "number") return;
-          if (it.status === "bought" || it.status === "got") paid += it.price;
-          if (it.status === "reserved" || it.status === "applied") toPay += it.price;
+          if (it.kind === "goods" && it.status === "購入済み") paid += it.price;
+          if (it.kind === "ticket" && ticketPaid.indexOf(it.status) !== -1) paid += it.price;
+          if (it.kind === "goods" && it.status === "予約済み") toPay += it.price;
         });
         $("totalPaid").textContent = fmtTotal(paid);
         $("totalToPay").textContent = fmtTotal(toPay);
@@ -622,7 +776,7 @@
 
       function matchesFilters(it) {
         if (state.onlyUnconf && it.confirmed) return false;
-        if (state.onlyOshi && !it.oshi) return false;
+        if (state.onlyOshi && favCharsOf(it).length === 0) return false;
         if (state.query) {
           var hay = (it.name + " " + it.char + " " + it.place + " " + it.note).toLowerCase();
           if (hay.indexOf(state.query.toLowerCase()) === -1) return false;
@@ -634,10 +788,9 @@
         if (state.sort === "added") {
           arr.sort(function (a, b) { return b.seq - a.seq; });
         } else {
-          var field = state.sort === "release" ? "release" : "deadline";
           arr.sort(function (a, b) {
-            var ka = a[field] || a.deadline || a.release || a.start || "9999";
-            var kb = b[field] || b.deadline || b.release || b.start || "9999";
+            var ka = a.deadline || a.start || "9999";
+            var kb = b.deadline || b.start || "9999";
             if (ka !== kb) return ka < kb ? -1 : 1;
             return a.seq - b.seq;
           });
@@ -649,16 +802,16 @@
         var du = daysUntil(it.deadline);
         if (du !== null) {
           if (du < 0) {
-            var done = it.status === "bought" || it.status === "got" || it.status === "reserved" || it.status === "applied" || it.status === "passed";
+            var done = ["購入済み", "当選", "参加済み", "予約済み", "申込済み", "見送り", "落選"].indexOf(it.status) !== -1;
             return done ? "" : '<span class="badge ended">締切すぎた</span>';
           }
           if (du === 0) return '<span class="badge urgent">締切は今日！</span>';
           if (du <= 3) return '<span class="badge urgent">締切まであと' + du + '日</span>';
           return "";
         }
-        var ru = daysUntil(it.release);
-        if (ru !== null && ru >= 0 && ru <= 3) {
-          return '<span class="badge urgent">' + (ru === 0 ? "今日発売・入店" : "あと" + ru + "日で発売・入店") + "</span>";
+        var su = daysUntil(it.start);
+        if (su !== null && su >= 0 && su <= 3) {
+          return '<span class="badge urgent">' + (su === 0 ? "今日から開始" : "あと" + su + "日で開始") + "</span>";
         }
         return "";
       }
@@ -671,9 +824,10 @@
             '" aria-pressed="' + (it.status === s.key) + '">' + s.label + "</button>";
         }).join("");
         var badges = "";
-        if (it.oshi) badges += '<span class="badge oshi">★ 推し</span>';
+        if (it.category) badges += '<span class="badge char">' + esc(it.category) + "</span>";
+        var favs = favCharsOf(it);
+        if (favs.length) badges += '<span class="badge oshi">⭐ 推し：' + esc(favs.join("・")) + "</span>";
         if (!it.confirmed) badges += '<span class="badge unconf">未確認情報</span>';
-        if (it.char) badges += '<span class="badge char">' + esc(it.char) + "</span>";
         badges += urgencyBadge(it);
 
         var rows = "";
@@ -686,8 +840,11 @@
         } else if (it.start) {
           rows += '<div class="row"><dt>開始</dt><dd>' + fmtDate(it.start) + "</dd></div>";
         }
-        if (it.release) {
-          rows += '<div class="row"><dt>' + (it.kind === "ticket" ? "入店開始" : "発売日") + "</dt><dd>" + fmtDate(it.release) + "</dd></div>";
+        if (it.releaseText) {
+          rows += '<div class="row"><dt>' + (it.kind === "ticket" ? "開催・入店" : "発売・発送") + "</dt><dd>" + esc(it.releaseText) + "</dd></div>";
+        }
+        if (it.char) {
+          rows += '<div class="row"><dt>種類</dt><dd>' + esc(it.char) + "</dd></div>";
         }
         if (it.place) {
           rows += '<div class="row"><dt>場所</dt><dd>' + esc(it.place) + "</dd></div>";
@@ -727,14 +884,13 @@
       }
 
       /* ---------- calendar ---------- */
-      function periodEnd(it) { return it.deadline || it.release || ""; }
       function dayInfo(it, key) {
-        /* returns {period, deadline, point} for a given day */
-        var end = periodEnd(it);
-        var period = !!(it.start && end && key >= it.start && key <= end);
-        var isDeadline = !!(it.deadline && key === it.deadline);
-        var isPoint = (it.release && key === it.release) || (!period && it.start && key === it.start) || (!it.start && it.deadline && key === it.deadline);
-        return { period: period, deadline: isDeadline, point: !!isPoint, match: period || isDeadline || !!isPoint };
+        /* 本体と同じく、カレンダーは予約・申込期間（開始〜締切）だけを見る */
+        var s = datePart(it.start), e = datePart(it.deadline);
+        var period = !!(s && e && key >= s && key <= e);
+        var isDeadline = !!(e && key === e);
+        var isPoint = !!((s && key === s) || (e && key === e));
+        return { period: period, deadline: isDeadline, point: isPoint, match: period || isPoint };
       }
 
       function renderCalendar() {
@@ -786,8 +942,8 @@
           var tags = [];
           if (info.deadline) tags.push("締切");
           if (info.period) tags.push(it.kind === "ticket" ? "申込期間中" : "予約・販売期間中");
-          if (it.release === key) tags.push(it.kind === "ticket" ? "入店開始" : "発売日");
-          if (it.start === key && !info.period) tags.push("開始日");
+          if (datePart(it.start) === key && !info.period) tags.push("開始日");
+          if (it.category) tags.push(it.category);
           tags.push(statusLabel(it.kind, it.status).label);
           if (!it.confirmed) tags.push("未確認");
           var thumb = it.image
@@ -879,7 +1035,7 @@
 
       /* ---------- modal ---------- */
       var editingId = null;
-      var formState = { kind: "goods", oshi: false, status: "want", confirmed: true };
+      var formState = { kind: "goods", category: "新規", status: "検討中", confirmed: true };
 
       function segSet(container, val) {
         container.querySelectorAll("button").forEach(function (b) {
@@ -896,6 +1052,12 @@
           return '<button type="button" data-val="' + s.key + '" aria-pressed="' + (s.key === current) + '">' + s.label + "</button>";
         }).join("");
       }
+      function buildCategorySeg(kind, current) {
+        var box = $("fCategory");
+        box.innerHTML = kindsFor(kind).map(function (k) {
+          return '<button type="button" data-val="' + k + '" aria-pressed="' + (k === current) + '">' + k + "</button>";
+        }).join("");
+      }
       function wireSeg(container, onPick) {
         container.addEventListener("click", function (e) {
           var b = e.target.closest("button");
@@ -907,21 +1069,26 @@
       }
       wireSeg($("fKind"), function (v) {
         formState.kind = v;
-        var def = v === "ticket" ? "todo" : "want";
-        formState.status = def;
-        buildStatusSeg(v, def);
+        formState.status = "検討中";
+        formState.category = kindsFor(v)[0];
+        buildStatusSeg(v, formState.status);
+        buildCategorySeg(v, formState.category);
       });
       wireSeg($("fStatus"), function (v) { formState.status = v; });
+      wireSeg($("fCategory"), function (v) { formState.category = v; });
       wireSeg($("fConfirmed"), function (v) { formState.confirmed = v === "1"; });
-      /* fOshi is a single toggle button */
-      $("fOshi").addEventListener("click", function (e) {
-        var b = e.target.closest("button");
-        if (!b) return;
-        var next = b.getAttribute("aria-pressed") !== "true";
-        b.setAttribute("aria-pressed", next ? "true" : "false");
-        formState.oshi = next;
-      });
 
+      /* datetime-local 用：日付だけの値は開始=00:00／締切=23:59で補う（本体と同じ） */
+      function toLocalInput(v, isEnd) {
+        if (!v) return "";
+        return v.length === 10 ? v + (isEnd ? "T23:59" : "T00:00") : v;
+      }
+      function fromLocalInput(v, isEnd) {
+        if (!v) return "";
+        if (isEnd && /T23:59$/.test(v)) return v.slice(0, 10);
+        if (!isEnd && /T00:00$/.test(v)) return v.slice(0, 10);
+        return v;
+      }
       function openModal(it, focusPhoto) {
         editingId = it ? it.id : null;
         $("modalTitle").textContent = it ? "アイテムを編集" : "アイテムを追加";
@@ -929,22 +1096,22 @@
         var kind = it ? it.kind : kindOfView();
         formState = {
           kind: kind,
-          oshi: it ? !!it.oshi : false,
-          status: it ? it.status : (kind === "ticket" ? "todo" : "want"),
+          category: it && it.category ? it.category : kindsFor(kind)[0],
+          status: it ? it.status : "検討中",
           confirmed: it ? !!it.confirmed : true
         };
         segSet($("fKind"), kind);
-        segSet($("fOshi"), formState.oshi ? "1" : "0");
         segSet($("fConfirmed"), formState.confirmed ? "1" : "0");
         buildStatusSeg(kind, formState.status);
+        buildCategorySeg(kind, formState.category);
         $("fName").value = it ? it.name : "";
         $("fChar").value = it ? it.char : "";
         $("fPrice").value = it && typeof it.price === "number" ? it.price : "";
         $("fIcon").value = it ? it.icon : "";
         $("fImage").value = it ? it.image : "";
-        $("fStart").value = it ? it.start : "";
-        $("fDeadline").value = it ? it.deadline : "";
-        $("fRelease").value = it ? it.release : "";
+        $("fStart").value = it ? toLocalInput(it.start, false) : "";
+        $("fDeadline").value = it ? toLocalInput(it.deadline, true) : "";
+        $("fRelease").value = it ? (it.releaseText || "") : "";
         $("fPlace").value = it ? it.place : "";
         $("fUrl").value = it ? it.url : "";
         $("fNote").value = it ? it.note : "";
@@ -963,17 +1130,17 @@
         var priceRaw = $("fPrice").value;
         var data = {
           kind: formState.kind,
+          category: formState.category,
           name: $("fName").value.trim(),
           char: $("fChar").value.trim(),
-          oshi: formState.oshi,
-          price: priceRaw === "" ? null : parseFloat(priceRaw),
+          price: priceRaw === "" ? null : parseInt(priceRaw, 10),
           icon: $("fIcon").value.trim() || (formState.kind === "ticket" ? "🎟️" : "🧸"),
           image: $("fImage").value.trim(),
           status: formState.status,
           confirmed: formState.confirmed,
-          start: $("fStart").value,
-          deadline: $("fDeadline").value,
-          release: $("fRelease").value,
+          start: fromLocalInput($("fStart").value, false),
+          deadline: fromLocalInput($("fDeadline").value, true),
+          releaseText: $("fRelease").value.trim(),
           place: $("fPlace").value.trim(),
           url: $("fUrl").value.trim(),
           note: $("fNote").value.trim()
@@ -1026,9 +1193,10 @@
             items = data.filter(function (it) { return it && it.name && (it.kind === "goods" || it.kind === "ticket"); })
               .map(function (it, i) {
                 return Object.assign({
-                  char: "", oshi: false, price: null, icon: "🧸", image: "", url: "",
-                  status: it.kind === "ticket" ? "todo" : "want", confirmed: true,
-                  start: "", deadline: "", release: "", place: "", note: "", seq: i + 1
+                  category: it.kind === "ticket" ? "入場予約" : "新規",
+                  char: "", price: null, icon: "🧸", image: "", url: "",
+                  status: "検討中", confirmed: true,
+                  start: "", deadline: "", releaseText: "", place: "", note: "", seq: i + 1
                 }, it);
               });
             nextSeq = items.length + 1000;
