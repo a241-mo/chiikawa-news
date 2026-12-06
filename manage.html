@@ -88,6 +88,54 @@
       .total-card.topay .amount { color: var(--pink); }
       .total-card.all .amount { color: var(--sky-deep); }
 
+      /* ---------- today's digest ---------- */
+      .today-box {
+        background: var(--card); border: 2px solid var(--sky); border-radius: var(--radius);
+        box-shadow: var(--shadow); overflow: hidden; margin-bottom: 14px;
+      }
+      .today-head {
+        background: var(--sky-pale); padding: 10px 14px;
+        display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px;
+      }
+      .today-head h2 { margin: 0; font-size: 1.18rem; color: var(--sky-deep); }
+      .today-sub { font-size: .82rem; font-weight: 800; color: var(--ink-soft); }
+      .today-sub.next { color: var(--pink); }
+      .today-list { padding: 6px 8px 8px; }
+      .today-item {
+        width: 100%; display: flex; align-items: center; gap: 10px; text-align: left;
+        background: transparent; border: none; border-radius: 12px; padding: 8px 8px;
+        color: var(--ink); font: inherit;
+      }
+      .today-item + .today-item { border-top: 1px dashed var(--line); }
+      .today-item:hover { background: var(--bg-soft); }
+      .today-item .thumb { width: 44px; height: 44px; font-size: 1.35rem; border-radius: 11px; }
+      .today-item .main { flex: 1; min-width: 0; }
+      .today-item .name { font-weight: 800; line-height: 1.35; display: block; }
+      .today-item .meta { font-size: .76rem; font-weight: 700; color: var(--ink-soft); display: block; }
+      .ev-label {
+        flex: 0 0 auto; font-size: .74rem; font-weight: 800; border-radius: 999px;
+        padding: 2px 9px; white-space: nowrap;
+      }
+      .ev-label.release { background: var(--pink-pale); color: var(--pink); border: 1.5px solid var(--pink); }
+      .ev-label.start { background: var(--sky-pale); color: var(--sky-deep); border: 1.5px solid var(--sky); }
+      .ev-label.deadline { background: var(--red); color: #fff; border: 1.5px solid var(--red); }
+      @media (prefers-color-scheme: dark) { .ev-label.deadline { color: #2b0d0e; } }
+      .today-empty { padding: 12px 14px 14px; font-weight: 700; color: var(--ink-soft); font-size: .9rem; }
+
+      /* ---------- status filter chips ---------- */
+      .status-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+      .sfilter-chip {
+        border: 2px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: .85rem;
+      }
+      .sfilter-chip .cnt {
+        font-size: .76rem; background: var(--bg-soft); border: 1px solid var(--line);
+        border-radius: 999px; padding: 0 6px; margin-left: 4px;
+      }
+      .sfilter-chip[aria-pressed="true"] { background: var(--sky); border-color: var(--sky); color: #fff; }
+      .sfilter-chip[aria-pressed="true"] .cnt { background: rgba(255, 255, 255, .28); border-color: transparent; }
+      @media (prefers-color-scheme: dark) { .sfilter-chip[aria-pressed="true"] { color: #0b2436; } }
+
       /* ---------- sticky tabs ---------- */
       .tabbar {
         position: sticky; top: 0; z-index: 40;
@@ -305,6 +353,14 @@
       </div>
       <p class="today-line" id="todayLine"></p>
 
+      <section class="today-box" aria-label="今日のちいかわ">
+        <div class="today-head">
+          <h2>📰 今日のちいかわ</h2>
+          <span class="today-sub" id="todaySub"></span>
+        </div>
+        <div id="todayList"></div>
+      </section>
+
       <section class="totals" aria-label="金額の合計">
         <div class="total-card paid"><div class="label">使った合計（購入済み・確保済み）</div><div class="amount" id="totalPaid">¥0</div></div>
         <div class="total-card topay"><div class="label">これから払う（予約済みグッズ）</div><div class="amount" id="totalToPay">¥0</div></div>
@@ -336,6 +392,7 @@
             <option value="added">追加した順</option>
           </select>
         </div>
+        <div class="status-filter" id="statusFilter" role="group" aria-label="ステータスで絞り込み"></div>
         <p class="count-line" id="countLine"></p>
         <div class="grid" id="cardGrid"></div>
         <div class="empty hidden" id="emptyState">この条件のアイテムはないよ。<br />右上の＋から追加できるよ。</div>
@@ -811,6 +868,7 @@
         view: "goods",           /* goods | tickets | calendar */
         query: "",
         confFilter: "all",       /* all | unconf | conf */
+        statusFilter: "all",     /* all | ステータスキー */
         onlyOshi: false,
         sort: "deadline",
         calCursor: null,         /* Date: 表示中の月 */
@@ -891,6 +949,105 @@
         $("totalPaid").textContent = fmtTotal(paid);
         $("totalToPay").textContent = fmtTotal(toPay);
         $("totalAll").textContent = fmtTotal(paid + toPay);
+      }
+
+      /* ---------- today's digest ---------- */
+      /* 発売日は自由記入の releaseText から日付を取り出す。
+         「2026年12月11日発売」「2026-12-04発売」「12/7〜13」のような表記に対応。 */
+      function mdKey(month, day) {
+        var d = new Date(TODAY.getFullYear(), month - 1, day);
+        /* 年の書かれていない日付が2か月以上過去なら来年のものとして扱う */
+        if (TODAY - d > 60 * 86400000) d = new Date(TODAY.getFullYear() + 1, month - 1, day);
+        return toKey(d);
+      }
+      function releaseKeyOf(it) {
+        var t = it.releaseText || "";
+        var m = /(\d{4})年(\d{1,2})月(\d{1,2})日/.exec(t);
+        if (m) return m[1] + "-" + pad(+m[2]) + "-" + pad(+m[3]);
+        m = /(\d{4})-(\d{2})-(\d{2})/.exec(t);
+        if (m) return m[1] + "-" + m[2] + "-" + m[3];
+        m = /(\d{1,2})月(\d{1,2})日/.exec(t);
+        if (m) return mdKey(+m[1], +m[2]);
+        m = /(?:^|[：:、\s])(\d{1,2})\/(\d{1,2})/.exec(t);
+        if (m) return mdKey(+m[1], +m[2]);
+        return "";
+      }
+      /* 1アイテムの「その日の予定」を {date, type, label, time} の配列で返す */
+      function eventsOf(it) {
+        var evs = [];
+        var s = datePart(it.start), e = datePart(it.deadline);
+        if (s) evs.push({ date: s, type: "start", time: timePart(it.start), label: it.kind === "ticket" ? "申込開始" : "予約開始" });
+        if (e) evs.push({ date: e, type: "deadline", time: timePart(it.deadline), label: "締切" });
+        var r = releaseKeyOf(it);
+        if (r) evs.push({ date: r, type: "release", time: "", label: it.kind === "ticket" ? "入店・開催" : "発売" });
+        return evs;
+      }
+      /* 見送りを除く全アイテムの予定を、日付→イベント一覧にまとめる（同日・同アイテムは1件に統合） */
+      function collectEvents() {
+        var byDate = {};
+        items.forEach(function (it) {
+          if (it.status === "見送り") return;
+          var seen = {};
+          eventsOf(it).forEach(function (ev) {
+            if (seen[ev.date]) {
+              /* 開始と発売が同日なら発売を優先してラベルを差し替える */
+              if (ev.type === "release") { seen[ev.date].type = "release"; seen[ev.date].label = ev.label; }
+              return;
+            }
+            var entry = { item: it, date: ev.date, type: ev.type, label: ev.label, time: ev.time };
+            seen[ev.date] = entry;
+            (byDate[ev.date] = byDate[ev.date] || []).push(entry);
+          });
+        });
+        Object.keys(byDate).forEach(function (k) {
+          var order = { deadline: 0, release: 1, start: 2 };
+          byDate[k].sort(function (a, b) {
+            return (order[a.type] - order[b.type]) || (a.item.seq - b.item.seq);
+          });
+        });
+        return byDate;
+      }
+      function todayItemHTML(entry) {
+        var it = entry.item;
+        var thumb = it.image
+          ? '<span class="thumb"><span aria-hidden="true">' + esc(it.icon || "🧸") + '</span><img src="' + esc(it.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></span>'
+          : '<span class="thumb" aria-hidden="true">' + esc(it.icon || "🧸") + "</span>";
+        var meta = [];
+        meta.push(it.kind === "ticket" ? "チケット・予約" : "グッズ");
+        meta.push(statusLabel(it.kind, it.status).label);
+        if (entry.time) meta.push(entry.time + "〜");
+        if (it.place) meta.push(it.place);
+        return '<button type="button" class="today-item" data-act="edit" data-id="' + it.id + '">' +
+          thumb +
+          '<span class="main"><span class="name">' + esc(it.name) + '</span>' +
+          '<span class="meta">' + esc(meta.join(" ・ ")) + "</span></span>" +
+          '<span class="ev-label ' + entry.type + '">' + entry.label + "</span>" +
+        "</button>";
+      }
+      function renderToday() {
+        var byDate = collectEvents();
+        var todayKey = toKey(TODAY);
+        var list = byDate[todayKey] || [];
+        var sub = $("todaySub"), box = $("todayList");
+        if (list.length) {
+          sub.textContent = "今日の予定は" + list.length + "件";
+          sub.classList.remove("next");
+          box.innerHTML = '<div class="today-list">' + list.map(todayItemHTML).join("") + "</div>";
+          return;
+        }
+        var future = Object.keys(byDate).filter(function (k) { return k > todayKey; }).sort();
+        if (!future.length) {
+          sub.textContent = "";
+          sub.classList.remove("next");
+          box.innerHTML = '<p class="today-empty">今日の予定はないよ。これからの予定もまだないよ。</p>';
+          return;
+        }
+        var nextKey = future[0];
+        var d = parseKey(nextKey);
+        var days = daysUntil(nextKey);
+        sub.textContent = "今日の予定はないよ ／ 次の予定：" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + "日月火水木金土"[d.getDay()] + "）・あと" + days + "日";
+        sub.classList.add("next");
+        box.innerHTML = '<div class="today-list">' + byDate[nextKey].map(todayItemHTML).join("") + "</div>";
       }
 
       /* ---------- list rendering ---------- */
@@ -1011,10 +1168,25 @@
         document.querySelectorAll(".conf-seg").forEach(function (b) {
           b.setAttribute("aria-pressed", b.getAttribute("data-conf") === state.confFilter ? "true" : "false");
         });
-        var list = sortItems(base.filter(function (it) {
+        var confFiltered = base.filter(function (it) {
           if (state.confFilter === "unconf") return !it.confirmed;
           if (state.confFilter === "conf") return it.confirmed;
           return true;
+        });
+        /* ステータスチップ（件数は確認フィルター・検索・推しと組み合わせた状態で数える） */
+        var stList = statusesFor(kind);
+        if (state.statusFilter !== "all" && !stList.some(function (s) { return s.key === state.statusFilter; })) {
+          state.statusFilter = "all";
+        }
+        var counts = {};
+        confFiltered.forEach(function (it) { counts[it.status] = (counts[it.status] || 0) + 1; });
+        var chipsHtml = '<button type="button" class="sfilter-chip" data-sfilter="all" aria-pressed="' + (state.statusFilter === "all") + '">すべて<span class="cnt">' + confFiltered.length + "</span></button>";
+        chipsHtml += stList.map(function (s) {
+          return '<button type="button" class="sfilter-chip" data-sfilter="' + s.key + '" aria-pressed="' + (state.statusFilter === s.key) + '">' + s.label + '<span class="cnt">' + (counts[s.key] || 0) + "</span></button>";
+        }).join("");
+        $("statusFilter").innerHTML = chipsHtml;
+        var list = sortItems(confFiltered.filter(function (it) {
+          return state.statusFilter === "all" || it.status === state.statusFilter;
         }));
         $("cardGrid").innerHTML = list.map(cardHTML).join("");
         $("emptyState").classList.toggle("hidden", list.length > 0);
@@ -1097,6 +1269,7 @@
       /* ---------- view switching ---------- */
       function render() {
         renderTotals();
+        renderToday();
         var isCal = state.view === "calendar";
         $("view-list").classList.toggle("hidden", isCal);
         $("view-calendar").classList.toggle("hidden", !isCal);
@@ -1109,8 +1282,15 @@
       document.querySelectorAll(".tab").forEach(function (t) {
         t.addEventListener("click", function () {
           state.view = t.getAttribute("data-view");
+          state.statusFilter = "all";
           render();
         });
+      });
+      $("statusFilter").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-sfilter]");
+        if (!b) return;
+        state.statusFilter = b.getAttribute("data-sfilter");
+        renderList();
       });
 
       /* ---------- filters ---------- */
