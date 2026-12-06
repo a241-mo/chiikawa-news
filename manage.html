@@ -185,6 +185,15 @@
       .status-chip[aria-pressed="true"] { background: var(--sky); border-color: var(--sky); color: #fff; }
       .status-chip.done[aria-pressed="true"] { background: var(--green); border-color: var(--green); }
       @media (prefers-color-scheme: dark) { .status-chip[aria-pressed="true"] { color: #0b2436; } }
+      .official-btn {
+        display: flex; align-items: center; justify-content: center; gap: 6px;
+        min-height: 52px; padding: 12px 16px; border-radius: 14px;
+        background: var(--sky); color: #fff; font-weight: 800; font-size: 1.05rem;
+        text-decoration: none; box-shadow: var(--shadow);
+      }
+      .official-btn:hover { background: var(--sky-deep); }
+      @media (prefers-color-scheme: dark) { .official-btn { color: #0b2436; } .official-btn:hover { color: #0b2436; } }
+      a.thumb { text-decoration: none; color: inherit; cursor: pointer; }
       .card-actions { display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px dashed var(--line); padding-top: 10px; }
       .mini-btn {
         border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
@@ -572,7 +581,7 @@
             category: "再販", status: "見送り", icon: "🧣",
             place: "トーキング（Talking）", start: "2026-11-13T18:00",
             releaseText: "アイテムごとに2026年12月下旬〜2027年1月下旬、入荷次第発送",
-            url: "https://kaho-memo.com/entry/chiikawa-fluffy-time-talking-restock-2026-11",
+            url: "https://shop.talking.design/products/ck26pr-168tl",
             char: "ファーバッグ各5,500円／ファーマフラー各3,300円／ファーハット各4,180円／ボアブルゾン8,250円（税込）",
             note: "受付状況は11/16時点の確認。終了日未確認で、予定数量に達し次第終了。今も受付中かは要確認。"
           }),
@@ -582,7 +591,7 @@
             category: "新規", status: "検討中", price: 1650, icon: "💊",
             place: "ちいかわらんど／ちいかわマーケット／クリニック特設会場",
             start: "2026-12-11T11:00", releaseText: "2026年12月11日発売",
-            url: "https://nijimen.kusuguru.co.jp/topics/668524",
+            url: "https://chiikawamarket.jp/products/4571609412854",
             char: "全4種ランダム・単品 税込1,650円／BOX（4個入）6,600円",
             note: "ちいかわクリニック第2弾。マーケットは12/11 11:00〜。"
           }),
@@ -593,7 +602,7 @@
             place: "ちいかわらんど／ちいかわマーケット／クリニック特設会場",
             start: "2026-12-11T11:00",
             releaseText: "2026年12月11日発売／予約・数量限定分は2027年4月中旬以降発送",
-            url: "https://nijimen.kusuguru.co.jp/topics/668524",
+            url: "https://chiikawamarket.jp/collections/20261211",
             char: "全9種・各 税込1,540円",
             note: "ちいかわクリニック第2弾。マーケットは12/11 11:00〜。"
           }),
@@ -604,7 +613,7 @@
             place: "ちいかわマーケット「ちいかわくじ」（オンラインのみ）",
             start: "2026-12-11T11:00",
             releaseText: "2026年12月11日11:00〜（終了日未確認）",
-            url: "https://nijimen.kusuguru.co.jp/topics/668524",
+            url: "https://online-kuji.chiikawamarket.jp/store",
             char: "全9種・1回 税込990円、1日5回まで",
             note: "当初11/27発売予定が12/11に変更されたもの。"
           }),
@@ -613,8 +622,8 @@
             image: "https://www.bandai.co.jp/candy/published/bnc_files/product/hI2/000000498530YrKKUzoR7s0v4EjFgIYfzi7XwNXMzsy5JhI2.jpg",
             category: "新規", status: "要チェック", price: 176, icon: "🍬",
             place: "コンビニ・スーパー・ドン・キホーテ・ホビーショップ等の菓子売場",
-            releaseText: "2026年12月発売（具体的な日付は未確認）",
-            url: "https://prizenavi.com/14310/",
+            releaseText: "2026年12月7日発売",
+            url: "https://www.bandai.co.jp/candy/products/2026/4570117930188000.html",
             char: "全25種・税込176円（食玩）"
           }),
           /* ---------- グッズ（本体 id 14） ---------- */
@@ -623,7 +632,7 @@
             category: "新規", status: "検討中", price: 1650, icon: "🧸",
             place: "ちいかわ焼き 3店舗（幕張新都心・横浜ワールドポーターズ・名古屋PARCO）",
             start: "2026-11-27", releaseText: "2026年11月27日〜発売",
-            url: "https://chiifan.com/articles/608.html",
+            url: "https://www.chiikawa-yaki.com/",
             char: "マスコット3種・各 税込1,650円／保冷ランチバッグ 2,530円",
             note: "グッズのオンライン販売なし。幕張・名古屋は日により入店事前予約制。"
           }),
@@ -632,6 +641,7 @@
             image: "https://www.chiikawa-yaki.com/Assets/image/yaki19.jpg",
             category: "新規", status: "検討中", price: 350, icon: "🥛",
             place: "ちいかわ焼き（横浜ワールドポーターズ／名古屋PARCO／イオンモール幕張新都心）",
+            url: "https://www.chiikawa-yaki.com/",
             releaseText: "横浜・名古屋：12/7〜13、12/28〜2027/1/3／幕張：12/7〜2027/1/11",
             note: "⭐推し：くりまんじゅう。冬季限定味。幕張・名古屋は前日10:00先着の入店予約が必要（チケット欄に登録済み）。横浜はフリー入場・予約不要（公式確認済み）。出典：ORICONニュース（2026-11-27）"
           }),
@@ -656,6 +666,7 @@
             image: "https://bandai-a.akamaihd.net/bc/img/model/xl/1000256633_1.jpg",
             category: "新規", status: "要チェック", price: 220, icon: "🃏",
             place: "カードダス自販機ほか",
+            url: "https://toy.bandai.co.jp/ja/item/01_21097/",
             releaseText: "2026-12-04発売（自販機版は12月上旬・1回¥200）",
             char: "1パック3枚入り・全30種（うちシークレット3種はめくると絵柄が変わる）／BOX20パック ¥4,400",
             note: "確認済み（2026-12-01、バンダイ発表ベースの複数報道で一致）：1パック220円（税込）・3枚入り、全30種。シークレット3種はめくると絵柄が変わる。12/4発売。"
@@ -679,6 +690,7 @@
           seed("goods", "しまむらパーク GPSBOX ○○だらけフィギュア", {
             category: "新規", status: "検討中", confirmed: false, price: 1320, icon: "🧸",
             place: "しまむらパーク（オンライン限定）",
+            url: "https://www.shop-shimamura.com/item/0433100000998/?cl=220",
             start: "2026-12-02T12:00",
             releaseText: "2026年12月2日 12:00〜 オンライン限定",
             char: "全5種・各 税込1,320円／うさぎ含む",
@@ -695,6 +707,7 @@
           seed("goods", "しまむらパーク LEDシーリングライト（ちいかわ・蓄光）", {
             category: "新規", status: "検討中", confirmed: false, price: 6589, icon: "💡",
             place: "しまむらパーク（オンライン限定）",
+            url: "https://www.shop-shimamura.com/item/0434900010384/",
             start: "2026-12-02T12:00",
             releaseText: "2026年12月2日 12:00〜 オンライン限定（終了日未確認）",
             char: "蓄光・税込6,589円",
@@ -760,8 +773,39 @@
         ];
       }
 
+      /* ---------- 公式URLの自動補完 ----------
+         保存済みデータ（JSON読み込み含む）でURLが未設定のアイテムに、
+         名前が一致したら公式URLを補う。ユーザーが設定したURLは上書きしない。 */
+      var OFFICIAL_URLS = {
+        "しまむらパーク GPSBOX ○○だらけフィギュア": "https://www.shop-shimamura.com/item/0433100000998/?cl=220",
+        "しまむらパーク LEDシーリングライト（ちいかわ・蓄光）": "https://www.shop-shimamura.com/item/0434900010384/",
+        "ちいかわクリニック第2弾 GPSBOX ナースになっちゃった…！お助けフィギュアコレクションVol.1": "https://chiikawamarket.jp/products/4571609412854",
+        "ちいかわクリニック第2弾 歯なみんなのマスコット": "https://chiikawamarket.jp/collections/20261211",
+        "ちいかわクリニック オンラインくじ ないぞういろいろマスコット": "https://online-kuji.chiikawamarket.jp/store",
+        "ちいかわ ウエハース エールカードコレクション（バンダイ）": "https://www.bandai.co.jp/candy/products/2026/4570117930188000.html",
+        "Talking ちいかわ Fluffy Time 追加生産・再追加予約": "https://shop.talking.design/products/ck26pr-168tl",
+        "カードダス アニメちいかわ": "https://toy.bandai.co.jp/ja/item/01_21097/",
+        "ちいかわ焼き 新マスコット（モモンガ／くりまんじゅう／ラッコ）": "https://www.chiikawa-yaki.com/",
+        "ちいかわ焼き 冬季限定 くりまんじゅう「甘酒ミルククリーム」": "https://www.chiikawa-yaki.com/",
+        "ちいかわ焼き 入店事前予約（幕張・名古屋）": "https://www.chiikawa-yaki.com/"
+      };
+      var WAFERS_NAME = "ちいかわ ウエハース エールカードコレクション（バンダイ）";
+      function applyOfficialUrls(list) {
+        list.forEach(function (it) {
+          var url = OFFICIAL_URLS[it.name];
+          if (!url || it.url) return;
+          it.url = url;
+          /* ウエハースはバンダイ公式表記に合わせて発売日と確認状態も更新 */
+          if (it.name === WAFERS_NAME) {
+            it.releaseText = "2026年12月7日発売";
+            it.confirmed = true;
+          }
+        });
+      }
+
       /* ---------- state ---------- */
       var items = seedData();
+      applyOfficialUrls(items);
       var nextSeq = 1000;
       var state = {
         view: "goods",           /* goods | tickets | calendar */
@@ -929,9 +973,12 @@
           rows += '<div class="row"><dt>場所</dt><dd>' + esc(it.place) + "</dd></div>";
         }
 
-        var thumb = it.image
-          ? '<span class="thumb"><span aria-hidden="true">' + esc(it.icon || "🧸") + '</span><img src="' + esc(it.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></span>'
-          : '<span class="thumb" aria-hidden="true">' + esc(it.icon || "🧸") + "</span>";
+        var thumbInner = it.image
+          ? '<span aria-hidden="true">' + esc(it.icon || "🧸") + '</span><img src="' + esc(it.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />'
+          : '<span aria-hidden="true">' + esc(it.icon || "🧸") + "</span>";
+        var thumb = it.url
+          ? '<a class="thumb" href="' + esc(it.url) + '" target="_blank" rel="noopener" aria-label="公式サイトを開く">' + thumbInner + "</a>"
+          : '<span class="thumb">' + thumbInner + "</span>";
         var nameHTML = it.url
           ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.name) + "</a>"
           : esc(it.name);
@@ -945,9 +992,9 @@
           (rows ? '<dl class="dates">' + rows + "</dl>" : "") +
           (it.note ? '<p class="note">' + esc(it.note) + "</p>" : "") +
           '<div class="status-row" role="group" aria-label="状態">' + chips + "</div>" +
+          (it.url ? '<a class="official-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener">🔗 公式サイト</a>' : "") +
           '<div class="card-actions">' +
             '<button type="button" class="mini-btn" data-act="edit" data-id="' + it.id + '">編集</button>' +
-            (it.url ? '<a class="mini-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener">公式・販売ページ</a>' : "") +
             '<button type="button" class="mini-btn" data-act="photo" data-id="' + it.id + '">写真が違う・見えない</button>' +
           "</div>" +
         "</article>";
@@ -1292,6 +1339,7 @@
                   start: "", deadline: "", releaseText: "", place: "", note: "", seq: i + 1
                 }, it);
               });
+            applyOfficialUrls(items);
             nextSeq = items.length + 1000;
             toast("読み込んだよ（" + items.length + "件）");
             render();
