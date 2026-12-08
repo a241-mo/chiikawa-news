@@ -344,18 +344,380 @@
       .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
       @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
       .hidden { display: none !important; }
+
+      /* ---------- pixel-art icons ---------- */
+      .px-icon { width: 1.05em; height: 1.05em; vertical-align: -0.16em; flex: 0 0 auto; }
+      .news-link .px-icon, .today-head .px-icon { color: var(--sky-deep); }
+      .today-head h2 .px-icon { width: 1.15em; height: 1.15em; vertical-align: -0.2em; }
+      .thumb .px-icon { width: 62%; height: 62%; }
+      .badge .px-icon { width: .95em; height: .95em; vertical-align: -0.12em; }
+      .official-btn .px-icon { width: 1.15em; height: 1.15em; }
+      .field select {
+        width: 100%; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px;
+        background: var(--bg-soft); color: var(--ink); font: inherit;
+      }
     </style>
+    <script>
+      /* ---------- ドット絵アイコン（16x16ピクセルマップからSVG生成） ---------- */
+      var PX_ICONS = {
+        news: { c: { "#": "currentColor" }, rows: [
+            "................",
+            ".#############..",
+            ".#..####.....#..",
+            ".#..####.....#..",
+            ".#...........#..",
+            ".#.####.####.#..",
+            ".#...........#..",
+            ".#.####.####.#..",
+            ".#...........#..",
+            ".#.####.####.#..",
+            ".#...........#..",
+            ".#.####.####.#..",
+            ".#############..",
+            "................",
+            "................",
+            "................"
+          ] },
+        star: { c: { "#": "#f5b921" }, rows: [
+            "................",
+            ".......##.......",
+            ".......##.......",
+            "......####......",
+            "......####......",
+            ".##############.",
+            "..############..",
+            "...##########...",
+            "....########....",
+            "....########....",
+            "...##########...",
+            "..####....####..",
+            "..###......###..",
+            ".###........###.",
+            ".##..........##.",
+            "................"
+          ] },
+        globe: { c: { "#": "currentColor" }, rows: [
+            "................",
+            ".....######.....",
+            "...##########...",
+            "..##..####..##..",
+            "..#..#....#..#..",
+            ".#..#......#..#.",
+            ".#..#......#..#.",
+            ".##############.",
+            ".#..#......#..#.",
+            ".#..#......#..#.",
+            "..#..#....#..#..",
+            "..##..####..##..",
+            "...##########...",
+            ".....######.....",
+            "................",
+            "................"
+          ] },
+        bear: { c: { "#": "#d29a5b", "c": "#f6e0bd", "o": "#7a4a21" }, rows: [
+            "................",
+            "..##........##..",
+            ".#cc#......#cc#.",
+            ".#cc########cc#.",
+            ".##############.",
+            "################",
+            "##oo########oo##",
+            "################",
+            "#####cccccc#####",
+            "#####ccoocc#####",
+            "################",
+            ".##############.",
+            "..############..",
+            ".##############.",
+            "################",
+            "##..########..##"
+          ] },
+        ticket: { c: { "#": "#2f9fd8", "w": "#ffffff" }, rows: [
+            "................",
+            "................",
+            "................",
+            "..############..",
+            ".##############.",
+            ".##......ww..##.",
+            ".#........ww...#",
+            "..#.......ww..#.",
+            "..#.......ww..#.",
+            ".#........ww...#",
+            ".##......ww..##.",
+            ".##############.",
+            "..############..",
+            "................",
+            "................",
+            "................"
+          ] },
+        cup: { c: { "#": "#f2789f", "s": "#9dbfd6" }, rows: [
+            "....s....s......",
+            "....s....s......",
+            "................",
+            "................",
+            "..############..",
+            "..##########.##.",
+            "..##########...#",
+            "..##########...#",
+            "..##########.##.",
+            "...##########...",
+            "...##########...",
+            "....########....",
+            "..############..",
+            "................",
+            "................",
+            "................"
+          ] },
+        tree: { c: { "#": "#2ea86a", "y": "#f5b921", "t": "#8a5a33", "p": "#f2789f" }, rows: [
+            ".......yy.......",
+            ".......yy.......",
+            "......####......",
+            ".....######.....",
+            "....########....",
+            "...##p#####p#...",
+            "....########....",
+            "...##########...",
+            "..###p####p###..",
+            "...##########...",
+            "..############..",
+            ".##p####p####p#.",
+            ".......tt.......",
+            ".......tt.......",
+            "................",
+            "................"
+          ] },
+        bag: { c: { "#": "#f5b921", "o": "#9a6b00", "d": "#d99a06" }, rows: [
+            "................",
+            "................",
+            ".....oooooo.....",
+            "....oo....oo....",
+            "....oo....oo....",
+            "..############..",
+            ".##############.",
+            ".##############.",
+            ".##############.",
+            ".##############.",
+            ".##############.",
+            ".##############.",
+            ".##############.",
+            ".##############.",
+            "..dddddddddddd..",
+            "................"
+          ] },
+        drink: { c: { "#": "#2f9fd8", "f": "#d8f0fc", "p": "#f2789f" }, rows: [
+            "..........pp....",
+            ".........pp.....",
+            "........pp......",
+            "..############..",
+            "..############..",
+            "...#ffffffff#...",
+            "...#ffffffff#...",
+            "....#ffffff#....",
+            "....#ffffff#....",
+            "....#ffffff#....",
+            ".....#ffff#.....",
+            ".....######.....",
+            "................",
+            "................",
+            "................",
+            "................"
+          ] },
+        gift: { c: { "#": "#f2789f", "y": "#f5b921" }, rows: [
+            "................",
+            "................",
+            "....yy....yy....",
+            ".....yy..yy.....",
+            "..#####yy#####..",
+            "..#####yy#####..",
+            "..#####yy#####..",
+            "..#####yy#####..",
+            "..#####yy#####..",
+            "..#####yy#####..",
+            "..#####yy#####..",
+            "..#####yy#####..",
+            "..#####yy#####..",
+            "..############..",
+            "................",
+            "................"
+          ] },
+        pill: { c: { "p": "#f2789f", "w": "#eaf6fd" }, rows: [
+            "................",
+            "................",
+            "................",
+            "................",
+            "....ppppwwww....",
+            "..pppppppwwwww..",
+            ".ppppppppwwwwww.",
+            ".ppppppppwwwwww.",
+            "..pppppppwwwww..",
+            "....ppppwwww....",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................"
+          ] },
+        tooth: { c: { "#": "#9dbfd6", "w": "#ffffff" }, rows: [
+            "................",
+            "................",
+            "................",
+            "..############..",
+            ".#wwwwwwwwwwww#.",
+            ".#wwwwwwwwwwww#.",
+            ".#wwwwwwwwwwww#.",
+            "..#wwwwwwwwww#..",
+            "...#wwwwwwww#...",
+            "...#www##www#...",
+            "...#ww#..#ww#...",
+            "...#ww#..#ww#...",
+            "....##....##....",
+            "................",
+            "................",
+            "................"
+          ] },
+        cross: { c: { "#": "#9dbfd6", "w": "#ffffff", "r": "#e5484d" }, rows: [
+            "................",
+            "................",
+            "................",
+            "..############..",
+            ".#wwwwwwwwwwww#.",
+            ".#wwww#rr#wwww#.",
+            ".#wwww#rr#wwww#.",
+            ".#wwww#rr#wwww#.",
+            ".#ww#rrrrrr#ww#.",
+            ".#ww#rrrrrr#ww#.",
+            ".#wwww#rr#wwww#.",
+            ".#wwww#rr#wwww#.",
+            ".#wwwwwwwwwwww#.",
+            "..############..",
+            "................",
+            "................"
+          ] },
+        candy: { c: { "s": "#2f9fd8", "p": "#f2789f", "w": "#ffffff" }, rows: [
+            "................",
+            "................",
+            "................",
+            "................",
+            "..s..........s..",
+            ".sss..pppp..sss.",
+            "..ss.pppppp.ss..",
+            "....pppppppp....",
+            "....pppwwppp....",
+            "....pppppppp....",
+            "..ss.pppppp.ss..",
+            ".sss..pppp..sss.",
+            "..s..........s..",
+            "................",
+            "................",
+            "................"
+          ] },
+        choco: { c: { "#": "#7a4a21", "c": "#a9713a" }, rows: [
+            "................",
+            "................",
+            "................",
+            "..############..",
+            ".#ccc#cccc#ccc#.",
+            ".#ccc#cccc#ccc#.",
+            ".##############.",
+            ".#ccc#cccc#ccc#.",
+            ".#ccc#cccc#ccc#.",
+            ".##############.",
+            ".#ccc#cccc#ccc#.",
+            ".#ccc#cccc#ccc#.",
+            "..############..",
+            "................",
+            "................",
+            "................"
+          ] },
+        bowl: { c: { "#": "#1c7fb5", "w": "#ffffff", "y": "#f5b921", "p": "#f2789f", "s": "#9dbfd6" }, rows: [
+            "................",
+            "....s....s......",
+            "....s....s......",
+            "....yyyyyyyy....",
+            "..yyyyppyyyyyy..",
+            ".#wwwwwwwwwwww#.",
+            "..#wwwwwwwwww#..",
+            "...#wwwwwwww#...",
+            "....#wwwwww#....",
+            ".....######.....",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................",
+            "................"
+          ] },
+        card: { c: { "#": "#9dbfd6", "w": "#ffffff", "r": "#e5484d" }, rows: [
+            "................",
+            "................",
+            "...##########...",
+            "..#wwwwwwwwww#..",
+            "..#rwwwwwwwww#..",
+            "..#wwwwwwwwww#..",
+            "..#wwwwrrwwww#..",
+            "..#wwwrrrrwww#..",
+            "..#wwwwrrwwww#..",
+            "..#wwwwwwwwww#..",
+            "..#wwwwwwwwww#..",
+            "..#wwwwwwwwww#..",
+            "..#wwwwwwwwww#..",
+            "...##########...",
+            "................",
+            "................"
+          ] },
+        bulb: { c: { "y": "#f5b921", "g": "#9dbfd6", "w": "#fff3c4" }, rows: [
+            "................",
+            "................",
+            ".....yyyyyy.....",
+            "....yyyyyyyy....",
+            "...yyyyyyyyyy...",
+            "..yywwyyyyyyyy..",
+            "..yyyyyyyyyyyy..",
+            "..yyyyyyyyyyyy..",
+            "...yyyyyyyyyy...",
+            "....yyyyyyyy....",
+            ".....yyyyyy.....",
+            ".....gggggg.....",
+            ".....gggggg.....",
+            "......gggg......",
+            "................",
+            "................"
+          ] }
+      };
+      function pxIcon(name) {
+        var ic = PX_ICONS[name] || PX_ICONS.bear;
+        var rects = "";
+        for (var y = 0; y < ic.rows.length; y++) {
+          var row = ic.rows[y];
+          for (var x = 0; x < row.length; x++) {
+            var col = ic.c[row.charAt(x)];
+            if (col) rects += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="' + col + '"/>';
+          }
+        }
+        return '<svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true" focusable="false">' + rects + "</svg>";
+      }
+      /* 旧データ（JSON読み込み等）の絵文字アイコンをドット絵キーへ変換 */
+      var EMOJI_ICON = {
+        "🧸": "bear", "🎟": "ticket", "☕": "cup", "🎄": "tree", "👝": "bag", "🥤": "drink", "🛍": "bag", "👛": "bag", "🎁": "gift", "🧣": "bag", "💊": "pill", "🦷": "tooth", "🩺": "cross", "🍬": "candy", "🥛": "drink", "🍫": "choco", "🍱": "bowl", "🃏": "card", "🌯": "bowl", "🍜": "bowl", "💡": "bulb", "🏥": "cross", "🧇": "bowl", "🍽": "bowl", "⭐": "star", "📰": "news", "🔗": "globe"
+      };
+      function iconName(it) {
+        if (it.icon && PX_ICONS[it.icon]) return it.icon;
+        var key = String(it.icon || "").replace(/\uFE0F/g, "");
+        return EMOJI_ICON[key] || (it.kind === "ticket" ? "ticket" : "bear");
+      }
+    </script>
   </head>
   <body>
     <div class="wrap">
       <div class="news-bar">
-        <a class="news-link" href="https://a241-mo.github.io/chiikawa-news/" target="_blank" rel="noopener"><span>📰 ちいかわニューストップへ</span><span class="arrow">開く →</span></a>
+        <a class="news-link" href="https://a241-mo.github.io/chiikawa-news/" target="_blank" rel="noopener"><span><span data-px="news"></span> ちいかわニューストップへ</span><span class="arrow">開く →</span></a>
       </div>
       <p class="today-line" id="todayLine"></p>
 
       <section class="today-box" aria-label="今日のちいかわ">
         <div class="today-head">
-          <h2>📰 今日のちいかわ</h2>
+          <h2><span data-px="news"></span> 今日のちいかわ</h2>
           <span class="today-sub" id="todaySub"></span>
         </div>
         <div id="todayList"></div>
@@ -458,8 +820,27 @@
             <input type="number" id="fPrice" min="0" step="1" inputmode="numeric" placeholder="例：350" />
           </div>
           <div class="field">
-            <label for="fIcon">アイコン（絵文字1文字）</label>
-            <input type="text" id="fIcon" maxlength="4" placeholder="例：🧸" />
+            <label for="fIcon">アイコン（ドット絵）</label>
+            <select id="fIcon">
+              <option value="bear">くま</option>
+              <option value="ticket">チケット</option>
+              <option value="cup">カップ</option>
+              <option value="tree">ツリー</option>
+              <option value="bag">バッグ</option>
+              <option value="drink">ドリンク</option>
+              <option value="gift">プレゼント</option>
+              <option value="pill">くすり</option>
+              <option value="tooth">歯</option>
+              <option value="cross">病院・医療</option>
+              <option value="candy">あめ</option>
+              <option value="choco">チョコ</option>
+              <option value="bowl">ごはん</option>
+              <option value="card">カード</option>
+              <option value="bulb">でんきゅう</option>
+              <option value="star">ほし</option>
+              <option value="globe">グローブ</option>
+              <option value="news">ニュース</option>
+            </select>
           </div>
           <div class="field">
             <label for="fImage">写真のURL（任意）</label>
@@ -558,7 +939,7 @@
           id: "seed-" + seedSeq,
           kind: kind, name: name, category: kind === "ticket" ? "入場予約" : "新規",
           char: "", price: null,
-          icon: kind === "ticket" ? "🎟️" : "🧸", image: "", url: "",
+          icon: kind === "ticket" ? "ticket" : "bear", image: "", url: "",
           status: "検討中", confirmed: true,
           start: "", deadline: "", releaseText: "", place: "", note: "",
           seq: seedSeq
@@ -573,7 +954,7 @@
           /* ---------- グッズ（本体 id 1） ---------- */
           seed("goods", "ちいかわ ふたつきマグカップ（セブンイレブンコラボ）", {
             image: "https://www.sej.co.jp/library/contents/cmp/ck2612/matome/img/img_items_gift.jpg",
-            category: "予約", status: "要チェック", price: 3300, icon: "☕",
+            category: "予約", status: "要チェック", price: 3300, icon: "cup",
             place: "セブンイレブン店頭のみ",
             start: "2026-12-03T10:01", deadline: "2026-12-18",
             releaseText: "2027年5月中旬〜下旬頃 発送予定",
@@ -584,7 +965,7 @@
           /* ---------- グッズ（本体 id 3） ---------- */
           seed("goods", "クリスマスマーケット グッズ（受注販売）", {
             image: "https://chiikawa.jp/wp-content/uploads/2026/10/HXiKIDjbMAAeS-h-819x1024.jpg",
-            category: "受注", status: "検討中", icon: "🎄",
+            category: "受注", status: "検討中", icon: "tree",
             place: "第1弾：アソビューモール／第2弾：ちいかわぽけっとグッズストア",
             start: "2026-12-04T12:00", deadline: "2026-12-25T23:59",
             releaseText: "第2弾（全員対象）：12/26〜1/10 ※詳細は後日",
@@ -593,7 +974,7 @@
           /* ---------- グッズ（本体 id 4） ---------- */
           seed("goods", "ちいかわ カフェカップポーチ（セブンイレブンコラボ）", {
             image: "https://www.sej.co.jp/library/contents/cmp/ck2612/collabo/img/img_item24_ck2612.png",
-            category: "新規", status: "見送り", price: 2640, icon: "👝",
+            category: "新規", status: "見送り", price: 2640, icon: "bag",
             place: "セブンイレブン", releaseText: "2026年12月18日〜発売",
             url: "https://www.sej.co.jp/cmp/ck2612/",
             note: "セブンフェア「冬もちいかわとワクワクしよっ！」関連グッズ。メモの参考欄から追加。"
@@ -601,7 +982,7 @@
           /* ---------- グッズ（本体 id 5） ---------- */
           seed("goods", "ちいかわ ステンレスタンブラー（セブンイレブンコラボ）", {
             image: "https://www.sej.co.jp/library/contents/cmp/ck2612/collabo/img/img_item22_ck2612.png",
-            category: "新規", status: "見送り", price: 2420, icon: "🥤",
+            category: "新規", status: "見送り", price: 2420, icon: "drink",
             place: "セブンイレブン", releaseText: "2026年12月3日〜発売",
             url: "https://www.sej.co.jp/cmp/ck2612/",
             char: "カフェカップver.／ペールトーンver.・各 税込2,420円",
@@ -610,7 +991,7 @@
           /* ---------- グッズ（本体 id 6） ---------- */
           seed("goods", "ちいかわ 中華まん風収納ケース付きオリジナルエコバッグ（セブンイレブンコラボ）", {
             image: "https://www.sej.co.jp/library/contents/cmp/ck2612/collabo/img/img_item25_ck2612.png",
-            category: "新規", status: "検討中", price: 1540, icon: "🛍️",
+            category: "新規", status: "検討中", price: 1540, icon: "bag",
             place: "セブンイレブン", releaseText: "2026年12月18日〜発売",
             url: "https://www.sej.co.jp/cmp/ck2612/",
             note: "セブンフェア「冬もちいかわとワクワクしよっ！」関連グッズ。メモの参考欄から追加。"
@@ -618,7 +999,7 @@
           /* ---------- グッズ（本体 id 7） ---------- */
           seed("goods", "ちいかわ 中華まん袋風ポーチ（セブンイレブンコラボ）", {
             image: "https://www.sej.co.jp/library/contents/cmp/ck2612/collabo/img/img_item23_ck2612.png",
-            category: "新規", status: "検討中", price: 1650, icon: "👛",
+            category: "新規", status: "検討中", price: 1650, icon: "bag",
             place: "セブンイレブン", releaseText: "2026年12月3日〜発売",
             url: "https://www.sej.co.jp/cmp/ck2612/",
             note: "セブンフェア「冬もちいかわとワクワクしよっ！」関連グッズ。メモの参考欄から追加。"
@@ -626,7 +1007,7 @@
           /* ---------- グッズ（本体 id 8） ---------- */
           seed("goods", "エニマイくじ（セブンイレブンコラボ）", {
             image: "https://www.sej.co.jp/library/contents/cmp/ck2612/collabo/img/img_item21_ck2612.png",
-            category: "新規", status: "検討中", price: 950, icon: "🎁",
+            category: "新規", status: "検討中", price: 950, icon: "gift",
             place: "セブンイレブン", releaseText: "2026年12月12日〜",
             url: "https://www.sej.co.jp/cmp/ck2612/",
             char: "1回 税込950円",
@@ -635,7 +1016,7 @@
           /* ---------- グッズ（本体 id 9） ---------- */
           seed("goods", "Talking ちいかわ Fluffy Time 追加生産・再追加予約", {
             image: "https://cdn-ak.f.st-hatena.com/images/fotolife/s/satobanana/20261107/20261107181348.jpg",
-            category: "再販", status: "見送り", icon: "🧣",
+            category: "再販", status: "見送り", icon: "bag",
             place: "トーキング（Talking）", start: "2026-11-13T18:00",
             releaseText: "アイテムごとに2026年12月下旬〜2027年1月下旬、入荷次第発送",
             url: "https://shop.talking.design/products/ck26pr-168tl",
@@ -645,7 +1026,7 @@
           /* ---------- グッズ（本体 id 10） ---------- */
           seed("goods", "ちいかわクリニック第2弾 GPSBOX ナースになっちゃった…！お助けフィギュアコレクションVol.1", {
             image: "https://nijimen.kusuguru.co.jp/wp-content/uploads/2026/11/80ad6865e914482b97ad214b7b4d11d2.jpg",
-            category: "新規", status: "検討中", price: 1650, icon: "💊",
+            category: "新規", status: "検討中", price: 1650, icon: "pill",
             place: "ちいかわらんど／ちいかわマーケット／クリニック特設会場",
             start: "2026-12-11T11:00", releaseText: "2026年12月11日発売",
             url: "https://chiikawamarket.jp/products/4571609412854",
@@ -655,7 +1036,7 @@
           /* ---------- グッズ（本体 id 11） ---------- */
           seed("goods", "ちいかわクリニック第2弾 歯なみんなのマスコット", {
             image: "https://nijimen.kusuguru.co.jp/wp-content/uploads/2026/11/6ce139fb41bc482591eaa49edf7db050.jpg",
-            category: "新規", status: "検討中", price: 1540, icon: "🦷",
+            category: "新規", status: "検討中", price: 1540, icon: "tooth",
             place: "ちいかわらんど／ちいかわマーケット／クリニック特設会場",
             start: "2026-12-11T11:00",
             releaseText: "2026年12月11日発売／予約・数量限定分は2027年4月中旬以降発送",
@@ -666,7 +1047,7 @@
           /* ---------- グッズ（本体 id 12） ---------- */
           seed("goods", "ちいかわクリニック オンラインくじ ないぞういろいろマスコット", {
             image: "https://nijimen.kusuguru.co.jp/wp-content/uploads/2026/11/5765fd2d95304335960224ccfc73dc0a.jpg",
-            category: "新規", status: "検討中", price: 990, icon: "🩺",
+            category: "新規", status: "検討中", price: 990, icon: "cross",
             place: "ちいかわマーケット「ちいかわくじ」（オンラインのみ）",
             start: "2026-12-11T11:00",
             releaseText: "2026年12月11日11:00〜（終了日未確認）",
@@ -677,7 +1058,7 @@
           /* ---------- グッズ（本体 id 13） ---------- */
           seed("goods", "ちいかわ ウエハース エールカードコレクション（バンダイ）", {
             image: "https://www.bandai.co.jp/candy/published/bnc_files/product/hI2/000000498530YrKKUzoR7s0v4EjFgIYfzi7XwNXMzsy5JhI2.jpg",
-            category: "新規", status: "要チェック", price: 176, icon: "🍬",
+            category: "新規", status: "要チェック", price: 176, icon: "candy",
             place: "コンビニ・スーパー・ドン・キホーテ・ホビーショップ等の菓子売場",
             releaseText: "2026年12月7日発売",
             url: "https://www.bandai.co.jp/candy/products/2026/4570117930188000.html",
@@ -686,7 +1067,7 @@
           /* ---------- グッズ（本体 id 14） ---------- */
           seed("goods", "ちいかわ焼き 新マスコット（モモンガ／くりまんじゅう／ラッコ）", {
             image: "https://www.chiikawa-yaki.com/Assets/image/goods28.jpg",
-            category: "新規", status: "検討中", price: 1650, icon: "🧸",
+            category: "新規", status: "検討中", price: 1650, icon: "bear",
             place: "ちいかわ焼き 3店舗（幕張新都心・横浜ワールドポーターズ・名古屋PARCO）",
             start: "2026-11-27", releaseText: "2026年11月27日〜発売",
             url: "https://www.chiikawa-yaki.com/",
@@ -696,7 +1077,7 @@
           /* ---------- グッズ（本体 id 15） ---------- */
           seed("goods", "ちいかわ焼き 冬季限定 くりまんじゅう「甘酒ミルククリーム」", {
             image: "https://www.chiikawa-yaki.com/Assets/image/yaki19.jpg",
-            category: "新規", status: "検討中", price: 350, icon: "🥛",
+            category: "新規", status: "検討中", price: 350, icon: "drink",
             place: "ちいかわ焼き（横浜ワールドポーターズ／名古屋PARCO／イオンモール幕張新都心）",
             url: "https://www.chiikawa-yaki.com/",
             releaseText: "横浜・名古屋：12/7〜13、12/28〜2027/1/3／幕張：12/7〜2027/1/11",
@@ -705,7 +1086,7 @@
           /* ---------- グッズ（本体 id 16） ---------- */
           seed("goods", "ちいかわ まんまる焼き（シール付き）", {
             image: "https://www.bandai.co.jp/candy/published/bnc_files/product/4j9/000000497058gJLZkd71rLZETOpKinph8SW4EKtkwmUDJ4j9.jpg",
-            category: "新規", status: "要チェック", icon: "🍫",
+            category: "新規", status: "要チェック", icon: "choco",
             place: "セブン-イレブン限定", releaseText: "2026-12-01〜",
             char: "シール全9種",
             note: "確認済み（2026-12-01、バンダイ発表ベース）：チョコレート味、税込250.56円（税別232円）。シール全9種、焼き印全9種。数量限定、なくなり次第終了。"
@@ -713,7 +1094,7 @@
           /* ---------- グッズ（本体 id 17） ---------- */
           seed("goods", "セブン-イレブン コラボフード5種（12/1〜）", {
             image: "https://www.sej.co.jp/var/rev0/0013/8214/261014_omelet-rice_RGB.png",
-            category: "新規", status: "要チェック", icon: "🍱",
+            category: "新規", status: "要チェック", icon: "bowl",
             place: "セブン-イレブン", releaseText: "2026-12-01〜",
             char: "三ツ星のオムライス／克服しちゃった！ブロッコリーの森サラダ／きのこクリームスープ／モモンガの包まれオムレット／あくむのぐるぐるスムージー ベリーミックス",
             note: "確認済み（2026-12-01、セブン公式発表ベースの複数報道で一致）：三ツ星のオムライス 税込537.84円／克服しちゃった！ブロッコリーの森サラダ 税込321.84円／きのこクリームスープ 税込386.64円／モモンガの包まれオムレット 税込302.40円／あくむのぐるぐるスムージー ベリーミックス 税込420.12円（スムージー取扱店限定）。"
@@ -721,7 +1102,7 @@
           /* ---------- グッズ（本体 id 18） ---------- */
           seed("goods", "カードダス アニメちいかわ", {
             image: "https://bandai-a.akamaihd.net/bc/img/model/xl/1000256633_1.jpg",
-            category: "新規", status: "要チェック", price: 220, icon: "🃏",
+            category: "新規", status: "要チェック", price: 220, icon: "card",
             place: "カードダス自販機ほか",
             url: "https://toy.bandai.co.jp/ja/item/01_21097/",
             releaseText: "2026-12-04発売（自販機版は12月上旬・1回¥200）",
@@ -731,21 +1112,21 @@
           /* ---------- グッズ（本体 id 19） ---------- */
           seed("goods", "ちいかわ 捕まっちゃった！ハチワレのトルティーヤ巻き巻き", {
             image: "https://www.sej.co.jp/var/rev0/0013/8218/261020_tortilla_RGB.png",
-            category: "新規", status: "要チェック", icon: "🌯",
+            category: "新規", status: "要チェック", icon: "bowl",
             place: "セブン-イレブン（沖縄除く）", releaseText: "2026-11-30〜",
             note: "確認済み（2026-12-01）：税込321.84円（税別298円）。チリコンカンとマッシュポテト、野菜のラップロール。"
           }),
           /* ---------- グッズ（本体 id 20） ---------- */
           seed("goods", "ちいかわ 草むしり検定合格おめでとう！背徳ラーメン", {
             image: "https://www.sej.co.jp/var/rev0/0013/8215/261015_haitoku-ramen_sticer_RGB.png",
-            category: "新規", status: "要チェック", icon: "🍜",
+            category: "新規", status: "要チェック", icon: "bowl",
             place: "セブン-イレブン", releaseText: "2026-12-02〜",
             char: "シール全3種",
             note: "確認済み（2026-12-01）：税込496.80円（税別460円）。太麺・豚骨醤油、小さめサイズ。"
           }),
           /* ---------- グッズ（追加・未確認 2026-12-02） ---------- */
           seed("goods", "しまむらパーク GPSBOX ○○だらけフィギュア", {
-            category: "新規", status: "検討中", confirmed: false, price: 1320, icon: "🧸",
+            category: "新規", status: "検討中", confirmed: false, price: 1320, icon: "bear",
             place: "しまむらパーク（オンライン限定）",
             url: "https://www.shop-shimamura.com/item/0433100000998/?cl=220",
             start: "2026-12-02T12:00",
@@ -755,14 +1136,14 @@
           }),
           /* ---------- グッズ（追加・未確認 2026-12-02） ---------- */
           seed("goods", "アニメちいかわ つくっチョ", {
-            category: "新規", status: "検討中", confirmed: false, price: 302, icon: "🍫",
+            category: "新規", status: "検討中", confirmed: false, price: 302, icon: "choco",
             releaseText: "2026年12月7日〜順次発売",
             char: "トレイ＆スティック全4種ランダム・税込302円／うさぎ・くりまんじゅう含む",
             note: "未確認情報として登録（2026-12-02）。アニメちいかわ「つくっチョ」。12/7〜順次発売、税込302円。トレイ＆スティックは全4種ランダムで、うさぎ・くりまんじゅう含む。"
           }),
           /* ---------- グッズ（追加・未確認 2026-12-02） ---------- */
           seed("goods", "しまむらパーク LEDシーリングライト（ちいかわ・蓄光）", {
-            category: "新規", status: "検討中", confirmed: false, price: 6589, icon: "💡",
+            category: "新規", status: "検討中", confirmed: false, price: 6589, icon: "bulb",
             place: "しまむらパーク（オンライン限定）",
             url: "https://www.shop-shimamura.com/item/0434900010384/",
             start: "2026-12-02T12:00",
@@ -775,7 +1156,7 @@
           /* ---------- チケット（本体 id 1） ---------- */
           seed("ticket", "ちいかわ焼き 入店事前予約（幕張・名古屋）", {
             image: "https://www.chiikawa-yaki.com/Assets/image/main_model.jpg",
-            category: "入場予約", status: "検討中", icon: "🎟️",
+            category: "入場予約", status: "検討中", icon: "ticket",
             place: "イオンモール幕張新都心店／名古屋PARCO店",
             releaseText: "幕張：11/27〜12/25の全日／名古屋：11/27〜12/6の全日＋以降は土日祝日",
             url: "https://www.chiikawa-yaki.com/",
@@ -784,14 +1165,14 @@
           /* ---------- チケット（本体 id 2） ---------- */
           seed("ticket", "ちいかわらんど クリニック第2弾の入店方法", {
             image: "https://chiikawa-info.jp/p26/chiikawaclinic/img/intr_2.jpg?a2",
-            category: "その他", status: "検討中", icon: "🏥",
+            category: "その他", status: "検討中", icon: "cross",
             place: "ちいかわらんど各店", releaseText: "第2弾は12月11日〜",
             note: "入店方法はまだ未発表。後日ちいかわらんど公式Xで発表予定。らんどは普段は予約不要で、新商品発売日など混雑日だけ入店予約が発生する。"
           }),
           /* ---------- チケット（本体 id 3） ---------- */
           seed("ticket", "ちいかわクリニック第1弾 催事8会場 入店予約（先着）", {
             image: "https://chiikawa-info.jp/p26/chiikawaclinic/img/tenpo_list_01_2.jpg",
-            category: "入場予約", status: "検討中", price: 0, icon: "🏥",
+            category: "入場予約", status: "検討中", price: 0, icon: "cross",
             place: "催事8会場（第2弾の7会場＋キデイランド大阪梅田店POP UP）",
             releaseText: "入店対象：12月1日〜10日（大阪梅田会場は12月9日まで）",
             url: "https://chiikawa-info.jp/p26/chiikawaclinic",
@@ -800,7 +1181,7 @@
           /* ---------- チケット（本体 id 4） ---------- */
           seed("ticket", "ちいかわクリニック第2弾 催事7会場 入店予約（LINE抽選）", {
             image: "https://chiikawa-info.jp/p26/chiikawaclinic/img/main_2.jpg?a2",
-            category: "抽選", status: "検討中", price: 0, icon: "🏥",
+            category: "抽選", status: "検討中", price: 0, icon: "cross",
             place: "東京駅一番街／銀座／名古屋PARCO／札幌アピア／仙台PARCO／広島パルコ／アミュプラザくまもと",
             start: "2026-12-01T11:00", deadline: "2026-12-03T23:59",
             releaseText: "入店対象：12月11日〜14日／当選発表：12月4日",
@@ -810,7 +1191,7 @@
           /* ---------- チケット（本体 id 5） ---------- */
           seed("ticket", "ちいかわベビーカステラ 京都錦店 入店予約（LINE抽選）", {
             image: "https://prcdn.freetls.fastly.net/release_image/35374/186/35374-186-1385e80c311be84dc6232e58f6a9bb2b-1000x583.jpg?width=1950&height=1350&quality=85%2C75&format=jpeg&auto=webp&fit=bounds&bg-color=fff",
-            category: "抽選", status: "検討中", icon: "🧇",
+            category: "抽選", status: "検討中", icon: "bowl",
             place: "ちいかわベビーカステラ 京都錦店（錦市場）",
             start: "2026-12-02T18:00", deadline: "2026-12-05T18:00",
             releaseText: "入店対象：12月14日〜20日／結果発表：12月7日",
@@ -820,7 +1201,7 @@
           /* ---------- チケット（本体 id 6） ---------- */
           seed("ticket", "ちいかわレストラン OKINAWA 予約整理券（ローチケ）", {
             image: "https://puniees.com/wp-content/uploads/2026/06/chiikawa-restaurant-okinawa-parco-city-summer-menu-2026-04.jpg",
-            category: "先着販売", status: "見送り", icon: "🍽️",
+            category: "先着販売", status: "見送り", icon: "bowl",
             place: "浦添PARCO CITY 1階（沖縄）",
             start: "2026-11-22T12:00", deadline: "2026-12-09T22:00",
             releaseText: "12月5日〜11日入店分（以降も週ごとに受付）",
@@ -1010,8 +1391,8 @@
       function todayItemHTML(entry) {
         var it = entry.item;
         var thumb = it.image
-          ? '<span class="thumb"><span aria-hidden="true">' + esc(it.icon || "🧸") + '</span><img src="' + esc(it.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></span>'
-          : '<span class="thumb" aria-hidden="true">' + esc(it.icon || "🧸") + "</span>";
+          ? '<span class="thumb"><span aria-hidden="true">' + pxIcon(iconName(it)) + '</span><img src="' + esc(it.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></span>'
+          : '<span class="thumb" aria-hidden="true">' + pxIcon(iconName(it)) + "</span>";
         var meta = [];
         meta.push(it.kind === "ticket" ? "チケット・予約" : "グッズ");
         meta.push(statusLabel(it.kind, it.status).label);
@@ -1107,7 +1488,7 @@
           : '<span class="badge unconf">⚠ 未確認</span>';
         if (it.category) badges += '<span class="badge char">' + esc(it.category) + "</span>";
         var favs = favCharsOf(it);
-        if (favs.length) badges += '<span class="badge oshi">⭐ 推し：' + esc(favs.join("・")) + "</span>";
+        if (favs.length) badges += '<span class="badge oshi">' + pxIcon("star") + ' 推し：' + esc(favs.join("・")) + "</span>";
         badges += urgencyBadge(it);
 
         var rows = "";
@@ -1131,8 +1512,8 @@
         }
 
         var thumbInner = it.image
-          ? '<span aria-hidden="true">' + esc(it.icon || "🧸") + '</span><img src="' + esc(it.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />'
-          : '<span aria-hidden="true">' + esc(it.icon || "🧸") + "</span>";
+          ? '<span aria-hidden="true">' + pxIcon(iconName(it)) + '</span><img src="' + esc(it.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />'
+          : '<span aria-hidden="true">' + pxIcon(iconName(it)) + "</span>";
         var thumb = it.url
           ? '<a class="thumb" href="' + esc(it.url) + '" target="_blank" rel="noopener" aria-label="公式サイトを開く">' + thumbInner + "</a>"
           : '<span class="thumb">' + thumbInner + "</span>";
@@ -1149,7 +1530,7 @@
           (rows ? '<dl class="dates">' + rows + "</dl>" : "") +
           (it.note ? '<p class="note">' + esc(it.note) + "</p>" : "") +
           '<div class="status-row" role="group" aria-label="状態">' + chips + "</div>" +
-          (it.url ? '<a class="official-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener">🔗 公式サイト</a>' : "") +
+          (it.url ? '<a class="official-btn" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + pxIcon("globe") + ' 公式サイト</a>' : "") +
           '<div class="card-actions">' +
             '<button type="button" class="mini-btn" data-act="edit" data-id="' + it.id + '">編集</button>' +
             '<button type="button" class="mini-btn" data-act="photo" data-id="' + it.id + '">写真が違う・見えない</button>' +
@@ -1258,8 +1639,8 @@
           tags.push(statusLabel(it.kind, it.status).label);
           tags.push(it.confirmed ? "✓確認済み" : "⚠未確認");
           var thumb = it.image
-            ? '<span class="thumb"><span aria-hidden="true">' + esc(it.icon || "🧸") + '</span><img src="' + esc(it.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></span>'
-            : '<span class="thumb" aria-hidden="true">' + esc(it.icon || "🧸") + "</span>";
+            ? '<span class="thumb"><span aria-hidden="true">' + pxIcon(iconName(it)) + '</span><img src="' + esc(it.image) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></span>'
+            : '<span class="thumb" aria-hidden="true">' + pxIcon(iconName(it)) + "</span>";
           return '<button type="button" class="day-item" data-act="edit" data-id="' + it.id + '">' +
             thumb + '<span><span class="name">' + esc(it.name) + '</span><br /><span class="tags">' +
             tags.join(" ・ ") + "</span></span></button>";
@@ -1427,7 +1808,7 @@
         $("fName").value = it ? it.name : "";
         $("fChar").value = it ? it.char : "";
         $("fPrice").value = it && typeof it.price === "number" ? it.price : "";
-        $("fIcon").value = it ? it.icon : "";
+        $("fIcon").value = it ? iconName(it) : (kind === "ticket" ? "ticket" : "bear");
         $("fImage").value = it ? it.image : "";
         $("fStart").value = it ? toLocalInput(it.start, false) : "";
         $("fDeadline").value = it ? toLocalInput(it.deadline, true) : "";
@@ -1454,7 +1835,7 @@
           name: $("fName").value.trim(),
           char: $("fChar").value.trim(),
           price: priceRaw === "" ? null : parseInt(priceRaw, 10),
-          icon: $("fIcon").value.trim() || (formState.kind === "ticket" ? "🎟️" : "🧸"),
+          icon: $("fIcon").value || (formState.kind === "ticket" ? "ticket" : "bear"),
           image: $("fImage").value.trim(),
           status: formState.status,
           confirmed: formState.confirmed,
@@ -1514,7 +1895,7 @@
               .map(function (it, i) {
                 return Object.assign({
                   category: it.kind === "ticket" ? "入場予約" : "新規",
-                  char: "", price: null, icon: "🧸", image: "", url: "",
+                  char: "", price: null, icon: "bear", image: "", url: "",
                   status: "検討中", confirmed: true,
                   start: "", deadline: "", releaseText: "", place: "", note: "", seq: i + 1
                 }, it);
@@ -1538,6 +1919,9 @@
       });
 
       /* ---------- init ---------- */
+      document.querySelectorAll("[data-px]").forEach(function (el) {
+        el.innerHTML = pxIcon(el.getAttribute("data-px"));
+      });
       state.calCursor = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
       state.calSelected = toKey(TODAY);
       $("todayLine").textContent = "今日は " + (TODAY.getMonth() + 1) + "月" + TODAY.getDate() + "日（" + "日月火水木金土"[TODAY.getDay()] + "）";
