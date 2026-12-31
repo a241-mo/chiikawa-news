@@ -1,6 +1,6 @@
 // 自動生成ファイル(scripts/fetch_chiikawa_news.py)。手で編集しないでください。
 window.CHIIKAWA_NEWS = {
- "updated": "2026-12-31T17:19:12+00:00",
+ "updated": "2026-12-31T23:42:16+00:00",
  "categories": [
   {
    "key": "kuji",
@@ -28,6 +28,46 @@ window.CHIIKAWA_NEWS = {
   }
  ],
  "items": [
+  {
+   "id": "14a694d87fc3",
+   "title": "1月1日(金)の「ちいかわ占い」",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB2VTVLVzFRRTBtSllpbWNEcXVWbWhOMGp3QVFRZWtPWG1pbVB5TEJ3Z0dBRklXeVNVd0RMdDIzVXMtY2xpWEVrSWRKR05PNEp5Zk1B?oc=5",
+   "source": "めざましmedia",
+   "published": "2026-12-31T22:00:00+00:00",
+   "category": "other",
+   "date": "2027-01-01",
+   "firstSeen": "2026-12-31T23:42:16+00:00"
+  },
+  {
+   "id": "330a9d99881e",
+   "title": "「ちいかわ焼き」冬限定商品の12月販売スケジュールを“カレンダー形式”で公開",
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNZ3NpUGpaR3ZoSHFGVkFBY3IyOFhPNE5ad2U3QUFaaUlxVUdJVjZyTXBOUV9BLXE3YnpuLWpnZ2wtUW5pa0lfLWZXZVMtQVVfVFBjVFlycjlDSGlabXRQSUNBOG9aZWxPTGxBeHZNZXlJQXNjUElGRnBINm5CRmFEQ0thZUN3UQ?oc=5",
+   "source": "山陽新聞",
+   "published": "2026-12-31T21:04:57+00:00",
+   "category": "goods",
+   "date": null,
+   "firstSeen": "2026-12-31T23:42:16+00:00"
+  },
+  {
+   "id": "c7e865bad4bb",
+   "title": "話題の『居酒屋 宮迫ですッ！』狙いは「ちいかわ」コラボと同じ理屈？外食企業が“芸能人の知名度”に頼る切実な理由",
+   "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBXS2RfOGdIZkxqaGxIX3cwNklKdGRtNmNqazZnVExXY2FLbDB5NHBLdEdnWDdQSG9mdTh3c3NDZ3lTRmxiUHZwUHdfLW1SamM?oc=5",
+   "source": "現代ビジネス",
+   "published": "2026-12-31T20:09:54+00:00",
+   "category": "collab",
+   "date": null,
+   "firstSeen": "2026-12-31T23:42:16+00:00"
+  },
+  {
+   "id": "1badcab787e3",
+   "title": "『ちいかわらんど 原宿店』が増床リニューアルオープン キラキラステッカー＆リボンデザインのグッズも登場",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9Lbk82S2xfbGlGTEZXXzcwQVZ2c3lFZVMxaE1qem5vRW9kZjlwTWxvYlM4bGNMc1VXeDB6c2pMRHpaaG5Hd0FqRjBZTzJoenVvMVE?oc=5",
+   "source": "山陽新聞",
+   "published": "2026-12-31T17:56:09+00:00",
+   "category": "event",
+   "date": null,
+   "firstSeen": "2026-12-31T23:42:16+00:00"
+  },
   {
    "id": "1b183c555455",
    "title": "「ちいぽけ絵馬2027」が当たるキャンペーンも！ アプリ『ちいかわぽけっと』で新春2027イベントが開催",
@@ -57,6 +97,16 @@ window.CHIIKAWA_NEWS = {
    "category": "other",
    "date": null,
    "firstSeen": "2026-12-31T17:19:12+00:00"
+  },
+  {
+   "id": "6049101b6bcf",
+   "title": "おそば食べた？『ちいかわ』セイレーンや島二郎たち映画キャラ大集合の年越しイラスト公開",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE54VHhBcFZFMFA0ZjVTdEJkdnFLa20xb1lPTG1zNGpiWVpSSlBHNGZCLVR6WjNzeFlBWEZ6RVh5WmM0dTJWQVVUc0IzUWdOT1BiZWtuSjI3QXF6dw?oc=5",
+   "source": "電撃オンライン",
+   "published": "2026-12-31T11:50:00+00:00",
+   "category": "anime",
+   "date": null,
+   "firstSeen": "2026-12-31T23:42:16+00:00"
   },
   {
    "id": "ca817dfd4ce8",
@@ -129,14 +179,14 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-31T17:19:12+00:00"
   },
   {
-   "id": "cce243a31445",
-   "title": "｢ちいかわ｣だけじゃない…中国の若者がグッズを求めて行列を作る､日本でおなじみの｢フリー素材｣の名前",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOXzdXYm1qbGdPVWVQZTlhT21xTWhpY3ZNLW00bjFvb0g2ZFJBMnpIckVpSEpCeFJnYnhLYzFnYWQ0Vzh0NXlGOC1DUDQ1X1d2NUZ6QUwwSlNjQ0lxUjJXdi1lU2xvYVo0RDI5c2NOSjR4YWtnNDlPUldvMjdRa0Y4VExWazVJZHVSaEJQc2ln?oc=5",
+   "id": "19b2fed7831d",
+   "title": "「ちいかわ」の次はハリー・ポッター…韓国食品業界、アイスやお茶でコラボ商戦（KOREA WAVE）",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBrRXVQYnJHZDVwR1lkaFJmMXQ1TjJKUW9fMWg2Qk5Cd01ma2MzUTRmTC11RzJoU0VBVngweGtnUFlHSTcwXzlNejJoTm5IY0F3TjlMU0FIWHNJSHlielFzSEI3ajBBMkpPSDNpUE9ldkM2VTczSVY1dXY3T1JINDA?oc=5",
    "source": "Yahoo!ニュース",
-   "published": "2026-12-31T09:15:44+00:00",
-   "category": "goods",
+   "published": "2026-12-31T09:54:15+00:00",
+   "category": "collab",
    "date": null,
-   "firstSeen": "2026-12-31T17:19:12+00:00"
+   "firstSeen": "2026-12-31T23:42:16+00:00"
   },
   {
    "id": "57b179649e73",
@@ -145,6 +195,16 @@ window.CHIIKAWA_NEWS = {
    "source": "マイナビニュース",
    "published": "2026-12-31T09:09:32+00:00",
    "category": "other",
+   "date": null,
+   "firstSeen": "2026-12-31T17:19:12+00:00"
+  },
+  {
+   "id": "cce243a31445",
+   "title": "｢ちいかわ｣だけじゃない…中国の若者がグッズを求めて行列を作る､日本でおなじみの｢フリー素材｣の名前",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBwT3N3U3hPLUlybjRhTlViVnFfU0tESGRiWWV4V0lPb3JmSW90TnF2X3ZSWmRuc3AyWjRTRWVudGdxN2JDbDdRUmhMZU1iNDZ0aUFWZVVwOTg?oc=5",
+   "source": "PRESIDENT Online（プレジデントオンライン）",
+   "published": "2026-12-31T09:00:00+00:00",
+   "category": "goods",
    "date": null,
    "firstSeen": "2026-12-31T17:19:12+00:00"
   },
@@ -167,6 +227,26 @@ window.CHIIKAWA_NEWS = {
    "category": "goods",
    "date": null,
    "firstSeen": "2026-12-31T17:19:12+00:00"
+  },
+  {
+   "id": "ecbc7579122a",
+   "title": "画像15 / 21＞セブンイレブンが「ちいかわ」とコラボキャンペーン開催！「ちいかわと冬を楽しんじゃお！」",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1IdXg1cHpkNFpueGlQdmo1TThMVXdQZV9yRXZ6MEY3b0c5QTFldFAxQTJsNm91TENOc1VkSG1PSVZINlBhS0t6SU9sU2tIZnk1a0R1N21HSExvWGIxaFgwY21tUFVfVWxyaml4N3Nn?oc=5",
+   "source": "ウォーカープラス",
+   "published": "2026-12-31T04:19:29+00:00",
+   "category": "kuji",
+   "date": null,
+   "firstSeen": "2026-12-24T10:37:25+00:00"
+  },
+  {
+   "id": "f74ee7e53295",
+   "title": "くら寿司従業員が景品横領 ちいかわコラボ中止",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB6azJZc1BxcE1NOXdGU3IyN2l0ekhPVlp5TldGTzBDUF9FZ3NIZUU0OXhHRktLcDFwSE1ubzVWYmo1NFlhOEJHdGdyaU9CMkdrUlRWNEFzSzZFZw?oc=5",
+   "source": "山陽新聞",
+   "published": "2026-12-31T04:01:06+00:00",
+   "category": "collab",
+   "date": null,
+   "firstSeen": "2026-12-31T23:42:16+00:00"
   },
   {
    "id": "c0736a75ffa3",
@@ -219,11 +299,31 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-31T06:44:48+00:00"
   },
   {
+   "id": "a79849fb10d3",
+   "title": "【きょうから第2弾】ジーユー×「ちいかわ」、ルームウェア販売へ テーマは“さむ～い雪の日も楽しもう！”",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPX09ILXBTUTJuN3RvTzJIam9SREtjLTNBTGpSYW9kb0NsSGtpdFRvQndyUTV0UEJpdU5DOVBRb3J5NXpDZkU0QlQxUEhHbmNNVFp6dG5PeE8ydlJ2VW80UEt3ZkpuY3VvWWpYTkdVdVRrZzBNYnZqS3czeDVvT3pKWkYzNFI0Tkt1ejlndWtHb3gxS244LWJSdmpIQTg1cE1hZExWTnVfTXhaWU95Rk1lSXl6NDJhTktid2R2UGZsTmJkaUM3WGFBSDdoZFRFdw?oc=5",
+   "source": "山陽新聞",
+   "published": "2026-12-31T01:03:38+00:00",
+   "category": "collab",
+   "date": null,
+   "firstSeen": "2026-12-28T01:19:07+00:00"
+  },
+  {
    "id": "fcdde39e1a71",
    "title": "神戸風月堂「ちいかわミニゴーフル」新デザイン3種が登場 発売開始約5分で完売した人気商品の第2弾",
    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5YVEc0WklNZ2dOZFpGNlhlWUhRY0E0SThDaXBkTUFaQXBwd0xlTF9RR1pHYjh1N3FnakpwZUlPcTBXZGRPRW9MMVRyY3ZQTDFIZkVSUnNvSTFfR2hLMDVMR3c5U1VQUlpvaEVRUQ?oc=5",
    "source": "山陽新聞",
    "published": "2026-12-30T23:59:34+00:00",
+   "category": "goods",
+   "date": null,
+   "firstSeen": "2026-12-22T10:27:01+00:00"
+  },
+  {
+   "id": "014b19a6a529",
+   "title": "「オリオン クリアフリー ちいかわデザイン缶」発売 シーサー＆くりまんじゅうが“癒しの乾杯”",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA2MXc1a3hCYjcxNGFWRUhMNlJyLTAxaklIWDloLXFmN1lDMGtiZkh5U1dZbkxHSGpFWXI0cUlJSXJHT0xEQVUyOXF1VTNWX2s1ZWktM3poSksyN0hINnZJU0NYdDg0WEZGdng5WmdyT19kLWNLX3c?oc=5",
+   "source": "山陽新聞",
+   "published": "2026-12-30T23:28:56+00:00",
    "category": "goods",
    "date": null,
    "firstSeen": "2026-12-22T10:27:01+00:00"
@@ -241,8 +341,8 @@ window.CHIIKAWA_NEWS = {
   {
    "id": "2f366cd31d78",
    "title": "『ちいかわ焼き』シーサー＆古本屋が新登場 ネット歓喜「ついに推しが焼きに」「うれしーさー」",
-   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5ULUl1MjVjcDlxd2wtTDdKbmhsVXdlWmxfTllNRE5zVkhLbTd1UGgwdWp3NTRRS2dHODVZX0d5dkh5TlFLenhDc1FNRGJacGk3VDQ2Ml9FUGVHZmVtUEJB?oc=5",
-   "source": "ライブドアニュース",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9TdTNlT2FWNkVIR21DejAtc3VaaGJOYWk2eTNwWHA2bk5WTXJnYzlZZE4wV2F4RDI3cW5MSm4tc2s3TjNHOHU4T2pGVTRUY2ctY3FCSVdJRUxLdDNEYk5xWlV0NEVSNFhUelE?oc=5",
+   "source": "AGARA 紀伊民報",
    "published": "2026-12-30T22:50:00+00:00",
    "category": "goods",
    "date": null,
@@ -289,16 +389,6 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-30T23:44:23+00:00"
   },
   {
-   "id": "014b19a6a529",
-   "title": "「オリオン クリアフリー ちいかわデザイン缶」発売 シーサー＆くりまんじゅうが“癒しの乾杯”",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPVGJjQklrZ2xtM19oVWowUlB1b0RHTFI3WHZYbE5KbzVqaWtFNHM1b1d6OE81S0ZxNndvR0I5em5sOEMyTnJFbmhWVUZTX19tLXBzV185THhwMUkwMnZ1X2xfX19RSzEzdmthWGxHblQzem03V3U5VDZPMkx3MXd4QmloS3k2TWJMSHc?oc=5",
-   "source": "山陽新聞",
-   "published": "2026-12-30T20:35:30+00:00",
-   "category": "goods",
-   "date": null,
-   "firstSeen": "2026-12-22T10:27:01+00:00"
-  },
-  {
    "id": "1f7900e5403c",
    "title": "『ちいかわ』非公式の評論書が発売へ 森川ジョージ、呂布カルマら熱狂の正体を紐解いていく",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0xZjhLbDNBTHNpNlJCVnVIZXpFX3JFc3dBVU5nQm1pMWFkMkZpSmh5TUtPSzhxVHhSR3JTM2xIZ0QwSVhoYUZ1amNtNlRiWFZsYTRTV0k2SGdLdHR4dC1PRjY0ZTROS1pjbGp3enRoVQ?oc=5",
@@ -327,6 +417,16 @@ window.CHIIKAWA_NEWS = {
    "category": "collab",
    "date": null,
    "firstSeen": "2026-12-27T05:57:38+00:00"
+  },
+  {
+   "id": "8aef40e277b2",
+   "title": "画像18 / 30＞セブンイレブンで「映画ちいかわ 人魚の島のひみつ」コラボフェア！作中に登場する食べ物をイメージした全10品が新発売",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE85LVd6dVhKUjE4cW5NbDlNT1ZKcER6b2M3UE05emlEdE9ZaTgza1BfZXppQkFJaEF4RjZ5dmE1RXBJdG14YmlFZTIyX0pLdGFXNnM5RE1RRzVDNjVnQWFtell4YWpSZVMtZS1kbldB?oc=5",
+   "source": "ウォーカープラス",
+   "published": "2026-12-30T15:04:55+00:00",
+   "category": "collab",
+   "date": null,
+   "firstSeen": "2026-12-25T18:48:52+00:00"
   },
   {
    "id": "23b9cd6f933b",
@@ -509,6 +609,16 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-24T10:37:25+00:00"
   },
   {
+   "id": "e93ed338cae2",
+   "title": "「ちいかわ」光るアクセサリーピン「ぽわっとも」に新たな仲間！モモンガやくりまんじゅうたち全5種",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1Kdkp5djJWVUNSTjVrSmI2V09iMWgxRXZCM3JYckhXRVVRUVRDc3gycDdMWGhjSnhCVV9XRmh6dV9jM3BRYkMxMGRLZUVBUXhXUVdycGdWRjU3UTZpbzFwQlp3NWhIaC02SkQ0b0Nn?oc=5",
+   "source": "au Webポータル",
+   "published": "2026-12-29T22:28:44+00:00",
+   "category": "other",
+   "date": null,
+   "firstSeen": "2026-12-27T05:57:38+00:00"
+  },
+  {
    "id": "b1704a5fd711",
    "title": "『ちいかわくじ』27日発売予定の商品の販売を延期 物流事業者に不正アクセス被害",
    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPQ2JJelhfRHBRMTRfbEJyWDAyOXhnbExjWjd4bWJhSDBUYnU0RGpqZXY5QUhTV25NUUIyUFRKTWRSSlF2V0VWT3FGY3hqZEwzQnd6R3lrUEhvdFhlOEt1ZTVDVkgwcFhrNU8wdUU5YjM0YzVRS3ZsSmxqaE9OTl9ZMkw2cWVUMGRweFE?oc=5",
@@ -587,6 +697,16 @@ window.CHIIKAWA_NEWS = {
    "category": "goods",
    "date": null,
    "firstSeen": "2026-12-30T06:46:05+00:00"
+  },
+  {
+   "id": "8e8a126512e6",
+   "title": "【あすまで】みなとみらいの大観覧車が“ちいかわ”のライトアップに…『映画ちいかわ』×横浜市コラボで「コスモクロック21」特別演出実施",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1EWlFCNjBVdDItT2VIeG80cWVFVk9tWm9KbDZXeXdGN1Vyek9PZ1QyMDJIWEwtbzIwNjQ3dU53MzZkSHlBTVQ0WFMzWmZmS0ZRcTlQZTVZOTJnRHcwQ1NYUVFuMEVneS13Q1UwTFJobw?oc=5",
+   "source": "山陽新聞",
+   "published": "2026-12-29T10:14:32+00:00",
+   "category": "collab",
+   "date": null,
+   "firstSeen": "2026-12-29T23:45:17+00:00"
   },
   {
    "id": "b4ddac3431db",
@@ -819,16 +939,6 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-26T10:15:08+00:00"
   },
   {
-   "id": "ecbc7579122a",
-   "title": "画像15 / 21＞セブンイレブンが「ちいかわ」とコラボキャンペーン開催！「ちいかわと冬を楽しんじゃお！」",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1IdXg1cHpkNFpueGlQdmo1TThMVXdQZV9yRXZ6MEY3b0c5QTFldFAxQTJsNm91TENOc1VkSG1PSVZINlBhS0t6SU9sU2tIZnk1a0R1N21HSExvWGIxaFgwY21tUFVfVWxyaml4N3Nn?oc=5",
-   "source": "ウォーカープラス",
-   "published": "2026-12-28T17:31:40+00:00",
-   "category": "kuji",
-   "date": null,
-   "firstSeen": "2026-12-24T10:37:25+00:00"
-  },
-  {
    "id": "c97f7f4a051e",
    "title": "くら寿司「ちいかわ」キャンペーン中止の“お詫び”割引、一部で適用されず…謝罪 返金対応について発表【対象・方法など】",
    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5oTjVHblVlR0djT2NDWmhqN3gzQ1FFaFVDMTZhNnpleEZTX21LUkVwbVYtcmFUQVRrUUZzWmQ1S3RHMC15eHJwSjNBRk5rVldJSlZwZjBEUkZMem42QkxyM256MGtlamd2ZGt2UkpwNlMxR0tEODdUTA?oc=5",
@@ -1059,14 +1169,14 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-22T02:43:29+00:00"
   },
   {
-   "id": "8aef40e277b2",
-   "title": "画像18 / 30＞セブンイレブンで「映画ちいかわ 人魚の島のひみつ」コラボフェア！作中に登場する食べ物をイメージした全10品が新発売",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE85LVd6dVhKUjE4cW5NbDlNT1ZKcER6b2M3UE05emlEdE9ZaTgza1BfZXppQkFJaEF4RjZ5dmE1RXBJdG14YmlFZTIyX0pLdGFXNnM5RE1RRzVDNjVnQWFtell4YWpSZVMtZS1kbldB?oc=5",
-   "source": "ウォーカープラス",
-   "published": "2026-12-27T19:21:47+00:00",
+   "id": "8a2b87db9d26",
+   "title": "しまむら、『ちいかわ』コラボあすから発売 Xで呼びかけ「休業の店舗」注意喚起も",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9YRDJPeVktOFNJbnNsU1JCNm83UlFFWFpzN1FQTzhkTHdNZHJwcFZWUG50bkJtbkJWSFRFMVg4SjlTZ1BpZ2pxbjZiVzJpd2NtYV9vcTMxZm4wWDktN2N4YTBrRkx4RFE?oc=5",
+   "source": "山陽新聞",
+   "published": "2026-12-27T08:00:00+00:00",
    "category": "collab",
    "date": null,
-   "firstSeen": "2026-12-25T18:48:52+00:00"
+   "firstSeen": "2026-12-31T23:42:16+00:00"
   },
   {
    "id": "c862da5e9509",
@@ -1119,16 +1229,6 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-30T17:07:21+00:00"
   },
   {
-   "id": "d0fa91271ad0",
-   "title": "「白雪姫」「サーカス」姿のちいかわグッズがずらり…東京・池袋ポップアップストア初日の様子を公開",
-   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE91REFGWHBYc242S3d6V0lYZFY0S0pzd2ZYOHdhRUpVY1pBQTlXSm5yMFBNa2FHWEVOR1V4QVV6RURBbWJfZTVNMnI0aE13OHZlM1JERWlROXE?oc=5",
-   "source": "WEBザテレビジョン",
-   "published": "2026-12-27T03:21:21+00:00",
-   "category": "event",
-   "date": null,
-   "firstSeen": "2026-12-21T21:09:08+00:00"
-  },
-  {
    "id": "4a45af1b233d",
    "title": "東京、大阪に次いでなぜ上海に出店？ ちいかわラーメン豚 ちいかわベーカリーがオープン 大人気の背景は #エキスパートトピ",
    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQWmhWQ3hMS3RPeWc4aW1VdnlqTTdYQjA0dTRydjlGd2FIMjRHNC1iMy1mdnRyRVJmTmtkY0lSTi11VHdxSjhWMzZ2RjRQclFZNFotSUJ3NXNOdnJNNXIzVV9ZWm9tZUhxTE1naHMtdmlndnFuQ1pfUGs1bUd2WkFNbWpPOGR5a1Jk?oc=5",
@@ -1137,16 +1237,6 @@ window.CHIIKAWA_NEWS = {
    "category": "event",
    "date": null,
    "firstSeen": "2026-12-27T19:51:52+00:00"
-  },
-  {
-   "id": "e93ed338cae2",
-   "title": "「ちいかわ」光るアクセサリーピン「ぽわっとも」に新たな仲間！モモンガやくりまんじゅうたち全5種がやってくる",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1ONllGY0NmOFN2RDBKeG8tcDR5QkpKbUNTY3VhaFE5UzF5RHA1LWtvaHh3NTZVQzJ2YUVUZlZNQmZHcWxpNjlST3U1OWR1SVJvUGVBNjdUSEtZU1hkOFRHb19rckM1ZW1zRHc?oc=5",
-   "source": "インサイド",
-   "published": "2026-12-27T02:30:02+00:00",
-   "category": "other",
-   "date": null,
-   "firstSeen": "2026-12-27T05:57:38+00:00"
   },
   {
    "id": "bfd7f6aafbef",
@@ -1379,16 +1469,6 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-30T17:07:21+00:00"
   },
   {
-   "id": "8f082d907a83",
-   "title": "【あすから】「アニメちいかわ ヤーッ!!グミ」発売 “討伐”できる楽しいさすまたピック付き",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5tMHVscjVlQ1hnZm5NRnRGN2dxeEg1TF9idVhtbXlhVWEyZmRrQm5qaGxCYWNkWVFPSHh6a0ZSa2E1WGc3TENXMWloLUNpckUtR3RFbFV2M3hXbmVtZjRNY1NvVkt0WGRqaUJwOWcwYw?oc=5",
-   "source": "山陽新聞",
-   "published": "2026-12-25T18:14:50+00:00",
-   "category": "goods",
-   "date": null,
-   "firstSeen": "2026-12-20T12:34:26+00:00"
-  },
-  {
    "id": "7a05b6bd4fd9",
    "title": "映画でちいかわにハマった横山ルリカ、早くも“ちい活”満喫のショット大量投稿「相当注ぎ込みましたね笑」「楽しそうでなにより」",
    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5aMk5OblZHY2ZrWEZLYk93SktBaUk0dnZSbHJjVjVFNGVycXprbExHT1ItOGlEaGRkLVJoWmNlQmdqS0JZc1BqUW1PaVFoV0F5U2xmWmxGa1ZoQkF4OERmbGJjckpfMk9EOUtoNmMxTQ?oc=5",
@@ -1397,16 +1477,6 @@ window.CHIIKAWA_NEWS = {
    "category": "anime",
    "date": null,
    "firstSeen": "2026-12-20T05:15:31+00:00"
-  },
-  {
-   "id": "8e8a126512e6",
-   "title": "【あすまで】みなとみらいの大観覧車が“ちいかわ”のライトアップに…『映画ちいかわ』×横浜市コラボで「コスモクロック21」特別演出実施",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNVzRQOTM5OUV3TXRucVNrdG0zdlRUYmdIZ3Y3MXppYnNTRFB5bDdrMTZMNE83X2x4bDJOTlRIdHNjY09sLVE2YzA1MFl1bm5xR2FuRTdKbG1lNURYbzZfSEJFVDZ5dDBfeFFFOGtVdnloRmtyUUpYbXRoU2Z6NXBMS1BrM2NqX3BaTFE?oc=5",
-   "source": "山陽新聞",
-   "published": "2026-12-25T17:09:19+00:00",
-   "category": "collab",
-   "date": null,
-   "firstSeen": "2026-12-29T23:45:17+00:00"
   },
   {
    "id": "612be30f0af8",
@@ -1470,9 +1540,9 @@ window.CHIIKAWA_NEWS = {
   },
   {
    "id": "dcec6e9c697a",
-   "title": "1児の母・釈由美子、10歳長男が祖母からのクリスマスプレゼントに大喜び 「ちいかわ」くじの“ラスト賞”を披露「孫のためにがんばってとってくれたんだって」",
-   "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA1YW5Fd0FzSkNWb2Q1YUcwa3FHaXlFSmpOUXhlY3VPaTZpQWRxRzA4dy1pdl9oYW80SWQ1aFMxQjBsUzltMHRaMnpBckVYVWlLZU5VcVBn?oc=5",
-   "source": "オリコンニュース",
+   "title": "1児の母・釈由美子、10歳長男が祖母からのクリスマスプレゼントに大喜び 「ちいかわ」くじの“ラスト賞”を披露「孫のためにがんばってとってくれたんだって」（オリコン）",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE94bDg0QVpTMVpLZWZwd1ZhSjZ6aTJ4ZnpnRURRZnRnQnoxUmQ2R1dLZlAwOVU4WE9VM1BWX3h6Z2VONWVNc2tlQ252YTZBQjNUN3pGOGd6S3hnVWpjSHdYcXNuNXA2YzBsdUdQU2JaY3pCSlJPRDh2UTVuOTY1NmM?oc=5",
+   "source": "Yahoo!ニュース",
    "published": "2026-12-25T09:20:00+00:00",
    "category": "kuji",
    "date": null,
@@ -1690,8 +1760,8 @@ window.CHIIKAWA_NEWS = {
   },
   {
    "id": "a7447473c150",
-   "title": "定番神戸土産が「ちいかわ」仕様に！前回は“5分で完売”の大盛況だったコラボ「ミニゴーフル」が新登場（オタク総研）",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAyZk9KdGdzU3QxTkdDcnk5Y1BfUnE0dEF4bHZLWmNWbndVNnJnS0paSzBEc3JNT3pxazVFZFZMVkNpMERvcm52MkxZTHRSOEQtaXVxZ3g3QmxleXJKX0thSWtkZHUzN2RPNGYwdUR5QXdRbXBwQUVRZnYxTFBDOUE?oc=5",
+   "title": "定番神戸土産が「ちいかわ」仕様に！前回は“5分で完売”の大盛況だったコラボ「ミニゴーフル」が新登場 (オタク総研)",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOcUsxMWd2a0FVRndhelVjeld1ZFJadjBkNlFIYUhabkR0RzRLUmVkbHotTmFMM29LQ3N3UTVLWnlEeEZMdmlIWXo0eHFUdTYzZHZJbnJnTFZMczlOY09TRHpsZnRuR3ItNzlMZHM0NHJUSWxEa0J1N3BHbzlNUmxVbDJaY0s0NDFJWjhsd2Nn?oc=5",
    "source": "Yahoo!ニュース",
    "published": "2026-12-25T03:20:00+00:00",
    "category": "collab",
@@ -1739,6 +1809,16 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-25T10:45:34+00:00"
   },
   {
+   "id": "ca71f839f88c",
+   "title": "「ちいかわクリニック」よりフィギュア第2弾が1月8日発売！ナースになったうさぎ、モモンガたち全4種",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4xaEFmblc1U1JFb2dLNXFBU3l3ZUJRRU5DdV94RlJOQ0VLSi1ESExjZmNSUXBLNDRBbDZsWGhfeHFEMlN6OFNhUnUzVTJIazVZb1Nqdkh1NG9CVlJPTVk0anplT2QxR1gxYk1tWnBB?oc=5",
+   "source": "au Webポータル",
+   "published": "2026-12-25T02:57:26+00:00",
+   "category": "goods",
+   "date": "2027-01-08",
+   "firstSeen": "2026-12-25T10:45:34+00:00"
+  },
+  {
    "id": "35f509459316",
    "title": "『ちいかわ』島二郎のクリスマス絵にネットざわつく「色々と気になる場所ある!」",
    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9CWkZMSWhqZ2UwellleG05M2tpVUktQklOZDVmeTdFY292MWtZMDN0ZTFUQ1RDekRJZmhaV1RCY2U4NktySUYtRHoxMUh0Ry0tQXZJMF9IWnY4dw?oc=5",
@@ -1757,16 +1837,6 @@ window.CHIIKAWA_NEWS = {
    "category": "other",
    "date": null,
    "firstSeen": "2026-12-27T13:34:47+00:00"
-  },
-  {
-   "id": "ca71f839f88c",
-   "title": "「ちいかわクリニック」よりフィギュア第2弾が1月8日発売！ナースになったうさぎ、モモンガたち全4種（インサイド）",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1tY1U2TGIwZ2U4WnZHUm9CQXQzRTFGdlpwRFozZHdrUFFnWk8wOWZfd3E0OUJ5cU1uNHBGd25UQnRQTmIxVnNOb09qYi1DTmsxcTFjZ0pINWczVVQxbGxBRDNmU0p6cFhtTXNab3dGa0R3ck91MVh1VE5xemhPbnc?oc=5",
-   "source": "Yahoo!ニュース",
-   "published": "2026-12-25T02:40:02+00:00",
-   "category": "goods",
-   "date": "2027-01-08",
-   "firstSeen": "2026-12-25T10:45:34+00:00"
   },
   {
    "id": "f7f4c6ae4754",
@@ -2129,22 +2199,22 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-24T18:54:32+00:00"
   },
   {
-   "id": "31e9d738ca7e",
-   "title": "高さ約30cm！ ちいかわ/ハチワレ/うさぎの“むちゃでか”シリコンライト登場。予約受付中（グルメ Watch）",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE52cXJianoxelVzVEFOZGs0d2tXdnNLLUNuSjJlaTJkMUhsS2I1VjJkYXhiczdfYTFuWnRteXJKbVlBZVFXOEJuMTZFNWxvT1R6ajluUDBuLXpPVmk5eXozTUNjRllBcHZiS2dlQ0tWVWhsb1ZMd3dLcHFTcVo3eVk?oc=5",
-   "source": "Yahoo!ニュース",
-   "published": "2026-12-24T06:11:00+00:00",
-   "category": "goods",
+   "id": "0e25b7f5152e",
+   "title": "「ちいかわパーク」にバレンタインシーズン到来！特別衣装のグリーティングやオリジナル限定グッズ販売、SNSキャンペーンを実施",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5QdHlEZFQxTzVaRzJnVEhJQ3hndXRCaVJNb3o2QVZUbVp2TEZuaVpZWjJUWFVCR0NqZnJzbXdPZmhDOWNKZXRHMEV2dGRzam5hcmVleG5EUDE4VmxJdDdkZ2h3ejM3dFdSaFowSlJB?oc=5",
+   "source": "au Webポータル",
+   "published": "2026-12-24T06:15:00+00:00",
+   "category": "kuji",
    "date": null,
    "firstSeen": "2026-12-24T10:37:25+00:00"
   },
   {
-   "id": "0e25b7f5152e",
-   "title": "「ちいかわパーク」にバレンタインシーズン到来！特別衣装のグリーティングやオリジナル限定グッズ販売、SNSキャンペーンを実施",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9Ib1RmQXM5cnFXRHNSN0dvY0l1WmFSV0ZhcEtZRFd4VElvNGNPMHFPdVREQ0FjUnJ2VS13Uk5nY1A1M1JDVWtHekNnanlCa3dwRWtjM0xrdDNqNl9DRGg2SlI3bDh6aDNfLUhJdjhYTW1sU0lOT2xsUGVkVFpYZ28?oc=5",
-   "source": "Yahoo!ニュース",
-   "published": "2026-12-24T06:00:04+00:00",
-   "category": "kuji",
+   "id": "31e9d738ca7e",
+   "title": "高さ約30cm！ ちいかわ/ハチワレ/うさぎの“むちゃでか”シリコンライト登場。予約受付中",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBjYWpoRXJXN25GSmxnbFJ2eHBPbmtYYVZtaU1ZMkQ5Qk1EaHJ0UEhLWGY2N0k5bVdwMktiaVY2SzhRYTltaEtPNHRLR0FQSkV1c1hhTkxTRVlZVVRLZlNOaWFsSEd2Y2pBOUE?oc=5",
+   "source": "グルメ Watch",
+   "published": "2026-12-24T06:11:37+00:00",
+   "category": "goods",
    "date": null,
    "firstSeen": "2026-12-24T10:37:25+00:00"
   },
@@ -2160,9 +2230,9 @@ window.CHIIKAWA_NEWS = {
   },
   {
    "id": "a561853b4a9a",
-   "title": "ちいかわ、ハチワレ、うさぎがお部屋を優しく照らす！高さ約30センチの「むちゃでかシリコンライト」が存在感抜群（インサイド）",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBibXcxWUZFQVRDdmxQeDNfc2lkYTlFcHpoc2ZhNC1nbkNyUUZLVHUzRUxDNlpsVXhSN3BRYnlnQ25MckU0QUNzcTFyeEN2UjNzMHBxTnBBMkQzMElqTDhFTjUwSzFfWDhaNUFGYUJ2dmpvZzBzeVJkbE44cTZpUTQ?oc=5",
-   "source": "Yahoo!ニュース",
+   "title": "ちいかわ、ハチワレ、うさぎがお部屋を優しく照らす！高さ約30センチの「むちゃでかシリコンライト」が存在感抜群",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE41RUZ0MVJ3dE9BMFI1dzh6NzhZZzdHQnBFMFZXMmZZbG9hTWlocFFiR0pHU2xhcl9LekQyZUZpbWtZSmRPVlpmRjF6bjczaklZSC1YY0dkdmg5VW5RM1U1RTVNTnJZemlQV3c?oc=5",
+   "source": "インサイド",
    "published": "2026-12-24T05:00:04+00:00",
    "category": "other",
    "date": null,
@@ -2369,6 +2439,16 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-24T01:33:27+00:00"
   },
   {
+   "id": "d8843d505e48",
+   "title": "「ちいかわパーク」にバレンタインシーズンが到来！ 特別なグリーティングや数量限定オリジナル商品の販売、思い出をシェアするSNSハッシュタグキャンペーンが展開",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE93NHNzbm1mWlVIdU9Ld05RaXJ0a0tzNEI4Y1NyVzZNNzhiaUpkTUp0a1NZTENZUjljTVdqemtYZU5JbjNBeGRJT19UbkhBQQ?oc=5",
+   "source": "PASH! PLUS",
+   "published": "2026-12-23T18:37:36+00:00",
+   "category": "kuji",
+   "date": null,
+   "firstSeen": "2026-12-23T10:22:36+00:00"
+  },
+  {
    "id": "4145c45bc971",
    "title": "「ちいかわ ちいプラ ちいかわと自転車」「ハチワレと自転車」レビュー (HOBBY Watch)",
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNcy10WWlDN042TWJTMU5OT2ZoaDd6c1lYTGdSQ1FRWXdCRGlZQ2lUajZfWk5KTHBZS1BDdUVFTEx3R1hBZUNQeXBvemN6c0lmQ0NiX1YxZWREWFhFQzRncHRaTk9pd1BBRDdTS085cXhmX055ZkpZNF82Z3dNaVJNbUp4d0ZQcjduS2d5TF9R?oc=5",
@@ -2559,16 +2639,6 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-23T19:06:16+00:00"
   },
   {
-   "id": "e0dfa3a444cc",
-   "title": "「ちいかわベーカリー」ポップアップショップが北海道で初開催へ！限定メニューや銘菓コラボなど販売、オリジナルステッカー配布",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5wZC1XMV82U0ROZ1JBcmhEaXZ3OWZrQnFDdDRZdjlYSmNNVHR2WVNOVWZvZFNtamJFMWQ4ZFMtbzctRGZxQThZV05xbjdaMXFWbGRsbVgwY0Y5TUlqX0t0ZktveHV2bEx0Nmc?oc=5",
-   "source": "インサイド",
-   "published": "2026-12-23T08:00:00+00:00",
-   "category": "collab",
-   "date": null,
-   "firstSeen": "2026-12-23T10:22:36+00:00"
-  },
-  {
    "id": "c5e2b8c9b960",
    "title": "「ちいかわ」おかおポーチ（ともだちたくさん！編）やボンボンドロップシールなど、新商品が1月8日よりちいかわマーケットにて発売！",
    "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBmc01IUUtWRmloT0FGMC1NMXBNX1UxMUVTV1RBSUtURm9KZlZYcm5JSmRXdXkyTEN4Ukc5bEo5RnhDdVRTVHJzd2tVX2IzVGNqWlFBd3JVNjIwMXV4QU1jdmQwUTZVdmNWUGc?oc=5",
@@ -2593,7 +2663,37 @@ window.CHIIKAWA_NEWS = {
    "title": "「ちいかわ」ハチワレ、うさぎがバレンタインでソワソワ♪ 限定衣装がかわいい☆「ちいかわパーク」特別なグリーティング＆グッズが登場",
    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5Nc0hKN1M3a1ktRHBPbUxHeXRDM2NFQ3g1NUduTmF1ejZjUEpCeW96REFlYkp6QUd6NEYzcldkLUhHUnhWY3EwWEZ2NHN0cDZkdmlSZzRJNXVxUGVFOXl5S01n?oc=5",
    "source": "アニメ！アニメ！",
-   "published": "2026-12-23T07:45:03+00:00",
+   "published": "2026-12-23T08:00:00+00:00",
+   "category": "goods",
+   "date": null,
+   "firstSeen": "2026-12-23T10:22:36+00:00"
+  },
+  {
+   "id": "910a97483e86",
+   "title": "ちいかわパークにバレンタイン風衣装のちいかわたちが登場 オリジナル商品も（コミックナタリー）",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSFgyYlN5SEZsSFZGb2pVVjV5aWotZnY4SFEyeWwyM1p1dVdqaTZQeGZNamNQYWhEVmxMblk0azFxdHAtVmpYV2oxUlFmWWItWDBNbkh2LWhBRVRyV1dOQndkRDZxWHlwX3U5U29EejIxM1B3b3JqZ1pVY01mSjg?oc=5",
+   "source": "Yahoo!ニュース",
+   "published": "2026-12-23T08:00:00+00:00",
+   "category": "goods",
+   "date": null,
+   "firstSeen": "2026-12-24T18:54:32+00:00"
+  },
+  {
+   "id": "dc14828448d3",
+   "title": "「ちいかわ」ハチワレ、うさぎが“ホイップ風”デコのかわいいハンドミラーに♪ ベビーギフト&ヒートカーラーも",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1vTF9mYnQ4SXQ4OUpRWjdDcjlzZ09SUU9kSnJfU1lvM29FSTZZWTR4bHpwNXQ1MDhuQ2hLbjh1YUFaUzZzOTRSQnFNaHk5TEozNnQ0VUQ3V09OSEJlTlFRUzJn?oc=5",
+   "source": "アニメ！アニメ！",
+   "published": "2026-12-23T08:00:00+00:00",
+   "category": "other",
+   "date": null,
+   "firstSeen": "2026-12-23T10:22:36+00:00"
+  },
+  {
+   "id": "d6ec86985712",
+   "title": "『ちいかわ』むちゃでかシリコンライト新登場！ 高さ約30cmのインパクトある大きさ (クランクイン！)",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPaHBFbS1Oa0FJVzlub3FXZC10YUF3Zy1VbFB1VlRTVjN3NnZYWkNLUjliWGxuMnBsUVhfcXdrdmMxdWVGbUZ0YjQxckg5bGctSHpWNXh6N21QV2FGbUdzbk5BdnlBX1hDR2FrY0VjLVlESC1ORTNPaEx6Ujc3a0pUSTAtbVZLXzhVMUhUTWhB?oc=5",
+   "source": "Yahoo!ニュース",
+   "published": "2026-12-23T08:00:00+00:00",
    "category": "goods",
    "date": null,
    "firstSeen": "2026-12-23T10:22:36+00:00"
@@ -2619,16 +2719,6 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-23T10:22:36+00:00"
   },
   {
-   "id": "910a97483e86",
-   "title": "ちいかわパークにバレンタイン風衣装のちいかわたちが登場 オリジナル商品も（コミックナタリー）",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5xSFgyYlN5SEZsSFZGb2pVVjV5aWotZnY4SFEyeWwyM1p1dVdqaTZQeGZNamNQYWhEVmxMblk0azFxdHAtVmpYV2oxUlFmWWItWDBNbkh2LWhBRVRyV1dOQndkRDZxWHlwX3U5U29EejIxM1B3b3JqZ1pVY01mSjg?oc=5",
-   "source": "Yahoo!ニュース",
-   "published": "2026-12-23T06:38:10+00:00",
-   "category": "goods",
-   "date": null,
-   "firstSeen": "2026-12-24T18:54:32+00:00"
-  },
-  {
    "id": "5ed2a3dfc195",
    "title": "ちいかわパークにバレンタイン風衣装のちいかわたちが登場 オリジナル商品も (コミックナタリー)",
    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQdUNpUFExWHVLUFIwVEFCcFFBbG5oekl0NHVKUWYyN2lhZzZhQ1VQemgzSmNyMzRUSjZUYlF2VXg2V293VlZBMVR3VUFzTUhzREFVNGdHVGVDWUlveEtRU0MyUHRTV3NHMGNvRzFhcW1DeWYzVXR0STc4UmFUVEhEQjFLNEc0YTQ2NF9xOUhB?oc=5",
@@ -2647,16 +2737,6 @@ window.CHIIKAWA_NEWS = {
    "category": "goods",
    "date": null,
    "firstSeen": "2026-12-23T19:06:16+00:00"
-  },
-  {
-   "id": "d8843d505e48",
-   "title": "「ちいかわパーク」にバレンタインシーズンが到来！ 特別なグリーティングや数量限定オリジナル商品の販売、思い出をシェアするSNSハッシュタグキャンペーンが展開",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE94TnNTeWl5a1c3NnVGNjR6RGM3RUhxWDlPS2NuNFFTa1VWOXBLa0FILUdBQU5hcXQxTkd0UHVmN3VKLVNaalVoQThnRkpvdXFzV2s5RnZtXy1lOEJMSExBdG41WHp2eUlXOW9hOA?oc=5",
-   "source": "Excite エキサイト",
-   "published": "2026-12-23T06:29:00+00:00",
-   "category": "kuji",
-   "date": null,
-   "firstSeen": "2026-12-23T10:22:36+00:00"
   },
   {
    "id": "09e3d778d830",
@@ -2759,16 +2839,6 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-23T01:28:26+00:00"
   },
   {
-   "id": "dc14828448d3",
-   "title": "「ちいかわ」ハチワレ、うさぎが“ホイップ風”デコのかわいいハンドミラーに♪ ベビーギフト&ヒートカーラーも",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1vTF9mYnQ4SXQ4OUpRWjdDcjlzZ09SUU9kSnJfU1lvM29FSTZZWTR4bHpwNXQ1MDhuQ2hLbjh1YUFaUzZzOTRSQnFNaHk5TEozNnQ0VUQ3V09OSEJlTlFRUzJn?oc=5",
-   "source": "アニメ！アニメ！",
-   "published": "2026-12-23T03:50:52+00:00",
-   "category": "other",
-   "date": null,
-   "firstSeen": "2026-12-23T10:22:36+00:00"
-  },
-  {
    "id": "b55a8b73fd22",
    "title": "「ちいかわ」ハチワレ、うさぎが“ホイップ風”デコのかわいいハンドミラーに♪ ベビーギフト＆ヒートカーラーも（アニメ！アニメ！）",
    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBmWWx0d2ktaG9udHpPRF9tVEFjQkZ0ZV9kNS1DSmlIaHQxMWVwTGJLLS02YW4xazI3NG0yTktqeF8xVHF1bHl2T2k2TjNDSUJhbDVDaHFra2NQeTctQnJub01NXzZTcmt3LW1wd0ZBSlVZTjRZUGNVY0R6ZDhobWM?oc=5",
@@ -2809,6 +2879,16 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-23T10:22:36+00:00"
   },
   {
+   "id": "e0dfa3a444cc",
+   "title": "「ちいかわベーカリー」ポップアップショップが北海道で初開催へ！限定メニューや銘菓コラボなど販売、オリジナルステッカー配布",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1jYnlaSTNFYnh3a2hZSy1fTE81YlhfV0hNTXZMVXFCOWh2eGlObXZMdTlFeHNuczcxczh5cmIxSnRDcWwyWUlBVXNCbXhiQWtCYWE0RjZseXVHSXlXcnp6V1RXTlFTT0dtOGNEeTUyMzJ1N3lfc2lMNl8yY21XR2c?oc=5",
+   "source": "Yahoo!ニュース",
+   "published": "2026-12-23T02:30:03+00:00",
+   "category": "collab",
+   "date": null,
+   "firstSeen": "2026-12-23T10:22:36+00:00"
+  },
+  {
    "id": "6de3e2d4a27b",
    "title": "「ちいかわ」「ハチワレ」の顔を再現、棒付きチョコレート9・8より発売 台紙デザインは全12種",
    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5Od2tTcDN5QnFQRXhZNkhxaENwRFdteFRva1kwcjlLblJwZkcyWjJacmtLZE54NHRfRFliTU9tdXpvMVczVWJpalhDanB0UURLZGQ5TWZTN1JzaFE?oc=5",
@@ -2817,16 +2897,6 @@ window.CHIIKAWA_NEWS = {
    "category": "goods",
    "date": null,
    "firstSeen": "2026-12-24T01:33:27+00:00"
-  },
-  {
-   "id": "d6ec86985712",
-   "title": "『ちいかわ』むちゃでかシリコンライト新登場！ 高さ約30cmのインパクトある大きさ (クランクイン！)",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPaHBFbS1Oa0FJVzlub3FXZC10YUF3Zy1VbFB1VlRTVjN3NnZYWkNLUjliWGxuMnBsUVhfcXdrdmMxdWVGbUZ0YjQxckg5bGctSHpWNXh6N21QV2FGbUdzbk5BdnlBX1hDR2FrY0VjLVlESC1ORTNPaEx6Ujc3a0pUSTAtbVZLXzhVMUhUTWhB?oc=5",
-   "source": "Yahoo!ニュース",
-   "published": "2026-12-23T01:19:00+00:00",
-   "category": "goods",
-   "date": null,
-   "firstSeen": "2026-12-23T10:22:36+00:00"
   },
   {
    "id": "e24ad36bfb71",
@@ -2879,19 +2949,9 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-19T17:11:12+00:00"
   },
   {
-   "id": "a79849fb10d3",
-   "title": "【きょうから第2弾】ジーユー×「ちいかわ」、ルームウェア販売へ テーマは“さむ～い雪の日も楽しもう！”",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1xVC1IZ25Uemx2OXA5WFcxMG00WUFTUFFIX1VJVTR0M3JiQWF6SFR6V1d6bWxZcW5vR0d1QWhEM3AtWm4zUzUtbWdDem1BaUtPaWQtQ09Ed2wtRzhMREh1R19fRDNuQ2h6dGFkSG0ybw?oc=5",
-   "source": "山陽新聞",
-   "published": "2026-12-22T18:32:22+00:00",
-   "category": "collab",
-   "date": null,
-   "firstSeen": "2026-12-28T01:19:07+00:00"
-  },
-  {
    "id": "9ba6c9a400bb",
-   "title": "「ほんと悪夢ですごい」 セブンの“ちいかわコラボメニュー”が話題！ 「おいしすぎて一気飲み」「パッケージがかわいすぎる」【実食レビュー】 (ねとらぼ)",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNSmo5SWlsNXc0eDI5eWlTVmE0QmlNeGFHSFZ2MWNDOV9oY0FYTVlGOGp1emhyNnVrVkk2aDZLdEl5ZjRieWM3RDJfa2JWUGxwaW5VNUNtTlFSMGJLcmozUkxnSXhjOFh4MVBfM3BUSmpGa3dMa2cxQzM5SHRVMjlDTW83UDBIS1pZdXpxaDhn?oc=5",
+   "title": "「ほんと悪夢ですごい」 セブンの“ちいかわコラボメニュー”が話題！ 「おいしすぎて一気飲み」「パッケージがかわいすぎる」【実食レビュー】（ねとらぼ）",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOai1vYXdhcE5kYWlvdGVxcHhXcnBCVzRoUktGYmhhZzNUa1N1NFM1UlRqWDBHSkxUQnNoR0ZzVVpxOVZwT3FwNVJFcV83YWhyZXVqb2Vfa0ZEcVFpSHh2Wm04dkhGdUJVUWpVRXVIWmhDaVZBcmRtc3J3cHZHWWdhOS0tV3B4MlVk?oc=5",
    "source": "Yahoo!ニュース",
    "published": "2026-12-22T10:40:00+00:00",
    "category": "collab",
@@ -2899,9 +2959,19 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-22T19:26:05+00:00"
   },
   {
+   "id": "5e0f842ae98d",
+   "title": "「映画ちいかわ」LINEスタンプ第3弾が発売！新年の挨拶からうさぎの「ハァ？」、さらに“煮付け”まで… 3枚目の写真・画像",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA0aDZnR280NEhWU2FzT2RxU2RJLVhjZVdab29sblExWTJBUTlCX3J4V1pmVFRUb054UHdUZk15d1JMQ21SOGVUbWgtWEE5YTBaMmgzbTJ1aEJtNmgxUzlEMnlwd3ZuN281bWNZU192a2RtbWs?oc=5",
+   "source": "アニメ！アニメ！",
+   "published": "2026-12-22T10:30:03+00:00",
+   "category": "goods",
+   "date": null,
+   "firstSeen": "2026-12-22T10:27:01+00:00"
+  },
+  {
    "id": "056c455f46d7",
    "title": "ダイソー『ちいかわ』新商品が登場！ ギフトラッピンググッズ7種類を展開",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1Gc2ZyNGdfU1c5UVpFb0luUjE1RHRITmdVUzJUU0tiVDFYTXJ3ZHRzNkE0MklPMGZRbzM3TG9PLW5SNFgwaEJkdFpyODQ5TnYzUzZPZQ?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBxMHZXQ01mdmoyazRRQUQtbXItbzRhUzl2bDc3cGNfaXRqU1hZbHVUak5nM21DN3IydXdrcDJuZzlrZUx0bUN0VVhUSTRMNmE5RGthM25nVlUyMGQ3VXVkSUJmelF4UHZFRjlDbw?oc=5",
    "source": "クランクイン！",
    "published": "2026-12-22T10:13:00+00:00",
    "category": "goods",
@@ -3299,6 +3369,26 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-23T10:22:36+00:00"
   },
   {
+   "id": "70acfbae7676",
+   "title": "「ちいぽけ」ちいかわ・ハチワレ・うさぎが「さっぽろ雪まつり」に登場！ 限定グッズ販売や嬉しいプレゼントも",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB6N3hsTWdsQ29vNHVkYVp5bk02NlJteXRfTkZSUW5fdjBFb2xGUm9jbFdBc1JYcHdXc1AxQXQyMmNQQ01aTG1xSXlmYUtaVFJVNTlvVHRfSjJKb01uWVhabUR3?oc=5",
+   "source": "アニメ！アニメ！",
+   "published": "2026-12-22T08:00:00+00:00",
+   "category": "kuji",
+   "date": null,
+   "firstSeen": "2026-12-22T10:27:01+00:00"
+  },
+  {
+   "id": "05637f1cb3cc",
+   "title": "「ちいかわ」キラキラビーズ＆パステルカラーが可愛い！チャームつきマスコット全8種がプライズ展開、リボンはキャラクターの名前入り",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5GR0FoeXhTcDNWYWZSUDlVQjRsS3U5NE4wdEtMcG1ud0ZXNExPZlZlNDNLbzRiN1J2RHhKVFVOY2hyZHZwWURfSXlRNHY2eFNwaUtfenhpTmd5MFY3V3BaMWdsdGZVNTJvRUE?oc=5",
+   "source": "インサイド",
+   "published": "2026-12-22T08:00:00+00:00",
+   "category": "goods",
+   "date": null,
+   "firstSeen": "2026-12-22T10:27:01+00:00"
+  },
+  {
    "id": "9deea1e2108c",
    "title": "映画『ちいかわ』元日からの全入場特典が一挙発表 コマフィルムやミニフィギュアなど5種",
    "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9waV9kLUc4OUtwMHVpZnhuQ2tmV0kxMm1aMHJKcHdhT1dJMllyT2VmTGl6aS1zU3ZrV3BDbWItX3NGRm1pckZIYQ?oc=5",
@@ -3479,16 +3569,6 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-30T06:46:05+00:00"
   },
   {
-   "id": "5e0f842ae98d",
-   "title": "「映画ちいかわ」LINEスタンプ第3弾が発売！新年の挨拶からうさぎの「ハァ？」、さらに“煮付け”まで…",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5TVlV0RTZteFlNZGlrOUkwdUJ5WmVZUHlIU2V1SjZZd1N5bVFaOE1pdUNoZGNxNmNzWklzZElGNk96dWtFLXBfMkJSV0J3M05IVy1VSnFtYXhGRnZsSDlHdlJlMDR0MkNTVjktWmtn?oc=5",
-   "source": "au Webポータル",
-   "published": "2026-12-22T04:44:57+00:00",
-   "category": "goods",
-   "date": null,
-   "firstSeen": "2026-12-22T10:27:01+00:00"
-  },
-  {
    "id": "2ff1c5a4384b",
    "title": "「ちいかわベーカリー SAPPORO POP UP SHOP」が大丸札幌店にて北海道初開催決定！",
    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE01UDZzVjBpQzFHdGhaYl8tYjRZdzRNTnVkUFV4SzdldmF3OXNTVENiNFRfMDBObUpBUXZoNmlsa3oxbGJBZmhHN2dWZE9vdDk1SlRRbHpyTmJfSXRwUHVUSWRB?oc=5",
@@ -3522,7 +3602,7 @@ window.CHIIKAWA_NEWS = {
    "id": "f640b4c14daa",
    "title": "神戸風月堂、「ちいかわミニゴーフル」第２弾を発売へ、タカラトミー傘下の専門店で先行販売",
    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5oYjlCNU9fd0NBTVNUQmx5dklPRFU3MUdxRDRLVm9ZQWFGdDhxazhjc3NrUzRVaTgwQ3ZQSDBZTzFFYzdqdl9OajVaZERRYmlFYXdBNA?oc=5",
-   "source": "https://kabu-ir.com/",
+   "source": "企業情報オンライン",
    "published": "2026-12-22T03:22:46+00:00",
    "category": "goods",
    "date": null,
@@ -3537,16 +3617,6 @@ window.CHIIKAWA_NEWS = {
    "category": "other",
    "date": null,
    "firstSeen": "2026-12-23T19:06:16+00:00"
-  },
-  {
-   "id": "70acfbae7676",
-   "title": "「ちいぽけ」ちいかわ・ハチワレ・うさぎが「さっぽろ雪まつり」に登場！ 限定グッズ販売や嬉しいプレゼントも",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB6N3hsTWdsQ29vNHVkYVp5bk02NlJteXRfTkZSUW5fdjBFb2xGUm9jbFdBc1JYcHdXc1AxQXQyMmNQQ01aTG1xSXlmYUtaVFJVNTlvVHRfSjJKb01uWVhabUR3?oc=5",
-   "source": "アニメ！アニメ！",
-   "published": "2026-12-22T03:10:03+00:00",
-   "category": "kuji",
-   "date": null,
-   "firstSeen": "2026-12-22T10:27:01+00:00"
   },
   {
    "id": "1a7805f621f7",
@@ -3617,16 +3687,6 @@ window.CHIIKAWA_NEWS = {
    "category": "other",
    "date": null,
    "firstSeen": "2026-12-22T02:43:29+00:00"
-  },
-  {
-   "id": "05637f1cb3cc",
-   "title": "「ちいかわ」キラキラビーズ＆パステルカラーが可愛い！チャームつきマスコット全8種がプライズ展開、リボンはキャラクターの名前入り",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0wYmhvbTZWSUJESU1pUklib2R6NkZoemRiWmNkM0drWnlEOEFUckRjVm53SWhGcFJ2c2FabE9SV3pVSlBpZ0RuVjZFcExZTjBzLXphdlFQN0wybm1kV2JRNVZQVm5SWmoxa3gyUUp3?oc=5",
-   "source": "au Webポータル",
-   "published": "2026-12-22T01:44:04+00:00",
-   "category": "goods",
-   "date": null,
-   "firstSeen": "2026-12-22T10:27:01+00:00"
   },
   {
    "id": "c69e745a9b3b",
@@ -3769,6 +3829,16 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-21T10:49:50+00:00"
   },
   {
+   "id": "0d8e071cef43",
+   "title": "【ちいかわ×犬印】ベビーギフト本日発売！「来月出産だからうれしい」「孫に！」歓喜続々も「もう売り切れ？」と焦りの声 (LASISA)",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPRUtHcUk2VW1aVjNaVGFzd2hyUnJSRUZJOW1xZDlvX19lUHluLURsRkJJN0xWUFFRSW5TSEl1Z05BVFVRclQ0Q2FTS3VLY081Z2hOV3g2Wm9YQWh1UUFvQ1BoaVQ1WHA3LUIyWWRCMy1uWllmbkRPYmtrcWlCWjc1d2gtZ2lGYXFwQTNZQS13?oc=5",
+   "source": "Yahoo!ニュース",
+   "published": "2026-12-21T08:15:00+00:00",
+   "category": "collab",
+   "date": null,
+   "firstSeen": "2026-12-21T10:49:50+00:00"
+  },
+  {
    "id": "4960180cb140",
    "title": "【速報！】\"ちいかわコラボ\"予約受付開始！セブンイレブン急いで！「おお！今なら割引もあるの！？」「年末に縁起がええぞ！」限定グルメ！",
    "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9GQUpCX0E0Z1F3MWlHTEExS0ZjdlNLb29FbWpiQ1YxbXgycHcwLTZCY1FIVHZoMHB5VkVrbHZ0b0RkLW5x?oc=5",
@@ -3789,14 +3859,14 @@ window.CHIIKAWA_NEWS = {
    "firstSeen": "2026-12-21T21:09:08+00:00"
   },
   {
-   "id": "0d8e071cef43",
-   "title": "【ちいかわ×犬印】ベビーギフト本日発売！「来月出産だからうれしい」「孫に！」歓喜続々も「もう売り切れ？」と焦りの声",
-   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5GbktwXzRhSHUzYkRqUkRkU3NJbVR6WWRCZDBTSUduVGwxbjJzQThtNS14aXJ3UjBsdWZ3d1ZTZmx3eUhNbEtaQWNQdUlvSXFINDNscVBXM3gwTXVwZzhaYjE5ZjZ5VjVhUC1SSC15ZHdjTHk5Vk5hSVRjQ2g0Z9IBekFVX3lxTE5YMldELUxtSzNtV3hEdzFJVUpBNkJZZGVXcVFsZmpMSm8zS0hwYnYteUZ6emRodTBfNU5vbGl6YXo0cWJwaXFGUTA1NjdacHhCQWx4aTZRR0RVTkx6czVmdGhHUU1jOWQzbmxqZFhsTmkwLThhZVd3bFV3?oc=5",
-   "source": "ｄメニューニュース",
+   "id": "d0fa91271ad0",
+   "title": "「白雪姫」「サーカス」姿のちいかわグッズがずらり…東京・池袋ポップアップストア初日の様子を公開",
+   "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBHOGN2MUVRNmY4X0JWTXRyb3RlTkVrcnY2MkRHQndGRkRXQUNXQzN4YU1YYzN2cnNOc2p5SHZtRzdCclVLR192M3pwaXk0dw?oc=5",
+   "source": "WEBザテレビジョン",
    "published": "2026-12-21T08:00:00+00:00",
-   "category": "collab",
+   "category": "event",
    "date": null,
-   "firstSeen": "2026-12-21T10:49:50+00:00"
+   "firstSeen": "2026-12-21T21:09:08+00:00"
   },
   {
    "id": "e1e9c64d97c0",
@@ -3957,79 +4027,9 @@ window.CHIIKAWA_NEWS = {
    "category": "goods",
    "date": null,
    "firstSeen": "2026-12-21T10:49:50+00:00"
-  },
-  {
-   "id": "fa829c029603",
-   "title": "画像・写真 | ちいかわ＆ハチワレ＆うさぎの顔をかたどったウエットティシュケース＆フタが登場 2枚目",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5uZVVNZTBkTlFmZzdBdEJ0cy13OTlPZUFqZDFwbDN1d3c3Zzc3bEc3OTlwOVRpUjZWVW1mVm5JY2xheGpOOGwyd1pUVlBmWV9XOVVoRE0wcDlOQQ?oc=5",
-   "source": "オリコンニュース",
-   "published": "2026-12-21T08:00:00+00:00",
-   "category": "goods",
-   "date": null,
-   "firstSeen": "2026-12-21T10:49:50+00:00"
-  },
-  {
-   "id": "37d392ef3db9",
-   "title": "焼き肉なちいかわ、カニなハチワレ、寿司職人なうさぎ…「ちいかわ」ごちそうマスコットが12月下旬にプライズ展開！",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5oUndKbTlTcFVqcFo3OUlDRzh3d2JpSE5VNTZUdmNrQUtxVUJ0cEltOHhyOWpsQ3dfTk9aWUNMR1A3Mnd2YWVHZDNiTGRuZXh5OHU4LWNoTV82WjRsTk5qanAxZXdCUm9lN09ockJB?oc=5",
-   "source": "au Webポータル",
-   "published": "2026-12-21T08:00:00+00:00",
-   "category": "goods",
-   "date": null,
-   "firstSeen": "2026-12-18T12:58:41+00:00"
-  },
-  {
-   "id": "8c1f7a73f708",
-   "title": "『ちいかわ』の「ヒートカーラー」登場！ USB充電式＆オートオフ機能付きで便利",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE13RjhjTHRQZ2dtS0FuTUZRbE1XYjRfcUs4NTlxNWpJQ2RfVlh6TnBBV0lvME04ZC1KRjdiUm5Yc0l3OVBpQWJmRWhpUWNSYkZnVEhHTFZYYWlOYWltU1NSZ2QzcjNYTE05cktOSG5n?oc=5",
-   "source": "au Webポータル",
-   "published": "2026-12-21T08:00:00+00:00",
-   "category": "goods",
-   "date": null,
-   "firstSeen": "2026-12-26T10:15:08+00:00"
-  },
-  {
-   "id": "8461eb4d9f23",
-   "title": "初めてでも安心！原宿ちいかわ攻略マニュアル事前予約・整理券の取り方から周辺スポットまで丸わかり",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1KXy1fUHhvSHhlcUhYamxpZDVTN1M1MDZMaXB2c2lrQ2dVRk00czAzYXEybHhDTkd5YWlHeGZvVVhQcF9oSDhNYlUzRnpNY3EtQ3YxamlGZVl5V1RET2kyc0FqOFBIcmdpTVE?oc=5",
-   "source": "www.abvmucet25.co.in",
-   "published": "2026-12-21T08:00:00+00:00",
-   "category": "goods",
-   "date": null,
-   "firstSeen": "2026-12-30T17:07:21+00:00"
-  },
-  {
-   "id": "15fe0fdd37a8",
-   "title": "事前入店予約は必須！【ちいかわもぐもぐ本舗】12/21鎌倉にグランドオープン、大仏モチーフなど限定アイテム続々",
-   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBDbklyOWRPUmloblRwY2h1LWxQM3UwU21QdmRzd0ZIajJyMzFGeXhCMVJ0RThJc1FfdHNIbWtPWGkzcVRCYl9zejdpREVIME5SaFhHbm5WNA?oc=5",
-   "source": "朝日新聞",
-   "published": "2026-12-21T08:00:00+00:00",
-   "category": "event",
-   "date": null,
-   "firstSeen": "2026-12-21T00:29:13+00:00"
-  },
-  {
-   "id": "fec252cb9e66",
-   "title": "【きょう予約開始】セブン‐イレブンの恵方巻に「ちいかわ」コラボ登場 サラダ＆海老カツタルタルなど全7品",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBtUFE1dHFUdUpEa1g0LTR4RmlIWS1Cc2xJbUJGZFVaX3Z5aXVEMnE5eE9BeHRJZlMzS2FqbThxYmtOaXljWVNXNGMyRVNyYmNUcWFFUW9UN0hkVUFtSHNwSXZic1U0RFNmTXU5UzBlYlJFLUo1WGZnZGFBTGtTeWs?oc=5",
-   "source": "AGARA 紀伊民報",
-   "published": "2026-12-21T08:00:00+00:00",
-   "category": "collab",
-   "date": null,
-   "firstSeen": "2026-12-21T00:29:13+00:00"
-  },
-  {
-   "id": "eb8b08e05b71",
-   "title": "「ちいかわ」たちがホイップでデコレーション！うさぎやモモンガなど可愛いハンドミラー全4種が発売",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAtcHJ0d2VIaWVrZDUwRXRNZXhWWGFwcmZCendZM0Vvb3luM0VIUmVDT000SUNNQjFjaVhfMmFOY2IyYWgwQlR5dl9saGJBLWVmZnE4V3B0RDRxLTVlbndnTGVSM0xrSmpaY1E?oc=5",
-   "source": "インサイド",
-   "published": "2026-12-21T08:00:00+00:00",
-   "category": "goods",
-   "date": null,
-   "firstSeen": "2026-12-25T18:48:52+00:00"
   }
  ],
  "errors": [
-  "ちいかわ コラボ: HTTP Error 429: Too Many Requests"
+  "ちいかわマーケット: HTTP Error 429: Too Many Requests"
  ]
 };
